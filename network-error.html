@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#000000" />
+  <title>Network Error — Connection Lost | Shamvil Rahman</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var theme = (saved === 'light' || saved === 'dark') ? saved : 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#fbfbfd' : '#000000');
+      } catch (e) {}
+    })();
+  </script>
+
+  <style>
+    :root {
+      --bg-primary: #000000;
+      --bg-secondary: #0a0a0c;
+      --surface-glass: rgba(255, 255, 255, 0.04);
+      --surface-glass-hover: rgba(255, 255, 255, 0.08);
+      --border-glass: rgba(255, 255, 255, 0.11);
+      --border-subtle: rgba(255, 255, 255, 0.07);
+      --text-primary: #f5f5f7;
+      --text-secondary: #86868b;
+      --text-tertiary: #5c5c63;
+      --accent: #0a84ff;
+      --accent-hover: #409cff;
+      --accent-soft: rgba(10, 132, 255, 0.14);
+      --status-error: #ff453a;
+      --status-ok: #30d158;
+      --ring-stroke: rgba(255, 255, 255, 0.055);
+      --shadow-glass: 0 24px 64px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      --page: 1160px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #fbfbfd;
+      --bg-secondary: #f2f2f7;
+      --surface-glass: rgba(255, 255, 255, 0.78);
+      --surface-glass-hover: rgba(255, 255, 255, 0.96);
+      --border-glass: rgba(0, 0, 0, 0.08);
+      --border-subtle: rgba(0, 0, 0, 0.06);
+      --text-primary: #1d1d1f;
+      --text-secondary: #6e6e73;
+      --text-tertiary: #8e8e93;
+      --accent: #0071e3;
+      --accent-hover: #0077ed;
+      --accent-soft: rgba(0, 113, 227, 0.1);
+      --status-error: #ff3b30;
+      --status-ok: #28cd41;
+      --ring-stroke: rgba(0, 0, 0, 0.055);
+      --shadow-glass: 0 24px 60px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      transition: background-color 0.35s var(--ease), color 0.35s var(--ease);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Ambient Concentric Rings */
+    .ambient-stage {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .ambient-glow {
+      position: absolute;
+      top: 18%;
+      left: 50%;
+      width: min(760px, 95vw);
+      height: min(760px, 95vw);
+      transform: translate(-50%, -20%);
+      background: radial-gradient(circle, var(--accent-soft) 0%, transparent 64%);
+      filter: blur(40px);
+      opacity: 0.75;
+    }
+
+    .ring {
+      position: absolute;
+      top: 42%;
+      left: 50%;
+      border-radius: 50%;
+      border: 1px solid var(--ring-stroke);
+      transform: translate(-50%, -50%);
+      transition: border-color 0.35s var(--ease);
+    }
+
+    .ring-1 { width: 440px; height: 440px; }
+    .ring-2 { width: 700px; height: 700px; }
+    .ring-3 { width: 980px; height: 980px; }
+    .ring-4 { width: 1280px; height: 1280px; }
+
+    /* Main Error Stage */
+    main {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 72px 24px 80px;
+    }
+
+    .error-shell {
+      width: 100%;
+      max-width: 740px;
+      text-align: center;
+      animation: fadeUp 0.7s var(--ease) both;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--surface-glass);
+      border: 1px solid var(--border-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 22px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--status-error);
+      box-shadow: 0 0 10px var(--status-error);
+      transition: background-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+    }
+
+    .status-dot.is-online {
+      background: var(--status-ok);
+      box-shadow: 0 0 10px var(--status-ok);
+    }
+
+    .error-code {
+      font-family: 'Archivo', sans-serif;
+      font-weight: 900;
+      font-variation-settings: "wdth" 125;
+      font-size: clamp(3.5rem, 13.5vw, 8.8rem);
+      line-height: 0.9;
+      letter-spacing: -0.05em;
+      background: linear-gradient(180deg, var(--text-primary) 28%, var(--text-tertiary) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      user-select: none;
+      margin-bottom: 24px;
+    }
+
+    .glass-card {
+      background: var(--surface-glass);
+      border: 1px solid var(--border-glass);
+      border-radius: 28px;
+      padding: clamp(28px, 4.5vw, 44px);
+      backdrop-filter: blur(28px) saturate(150%);
+      -webkit-backdrop-filter: blur(28px) saturate(150%);
+      box-shadow: var(--shadow-glass);
+      transition: background-color 0.35s var(--ease), border-color 0.35s var(--ease);
+    }
+
+    .error-title {
+      font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .error-desc {
+      font-size: clamp(0.95rem, 1.5vw, 1.05rem);
+      line-height: 1.6;
+      color: var(--text-secondary);
+      max-width: 520px;
+      margin: 0 auto 22px;
+    }
+
+    .path-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 100%;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      margin-bottom: 28px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.2s var(--ease);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface-glass);
+      border-color: var(--border-glass);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-glass-hover);
+    }
+
+    .quick-links {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .quick-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: color 0.25s var(--ease), background-color 0.25s var(--ease), border-color 0.25s var(--ease);
+    }
+
+    .quick-link:hover {
+      color: var(--text-primary);
+      background: var(--surface-glass-hover);
+      border-color: var(--border-glass);
+    }
+
+    /* Footer matching Shamvil wordmark */
+    footer {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      padding-top: 40px;
+      overflow: hidden;
+    }
+
+    .footer-inner {
+      width: 100%;
+      padding: 0 clamp(28px, 4.5vw, 72px);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 20px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin-bottom: clamp(48px, 7vw, 100px);
+    }
+
+    .footer-top-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-secondary);
+      transition: color 0.25s var(--ease);
+    }
+
+    .footer-top-link:hover {
+      color: var(--text-primary);
+    }
+
+    .wordmark-wrap {
+      width: 100%;
+      padding: 0 3vw;
+      overflow: hidden;
+    }
+
+    .wordmark {
+      display: block;
+      font-family: 'Archivo', sans-serif;
+      font-weight: 900;
+      font-variation-settings: "wdth" 125;
+      text-transform: uppercase;
+      letter-spacing: -0.04em;
+      line-height: 0.85;
+      font-size: clamp(2.9rem, 15.2vw, 21rem);
+      margin-left: -0.02em;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .wordmark-secondary {
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 640px) {
+      .quick-links {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-row {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-stage" aria-hidden="true">
+    <div class="ambient-glow"></div>
+    <div class="ring ring-1"></div>
+    <div class="ring ring-2"></div>
+    <div class="ring ring-3"></div>
+    <div class="ring ring-4"></div>
+  </div>
+
+  <main id="top">
+    <section class="error-shell" aria-labelledby="error-heading">
+      <div class="status-badge">
+        <span class="status-dot" id="statusDot" aria-hidden="true"></span>
+        <span id="badgeText">Network Error · Connection Lost</span>
+      </div>
+
+      <div class="error-code" aria-hidden="true">OFFLINE</div>
+
+      <div class="glass-card">
+        <h1 class="error-title" id="error-heading">Connection interrupted.</h1>
+        <p class="error-desc">
+          Unable to reach the server right now. Check your internet connection or try reloading in a moment.
+        </p>
+
+        <div class="path-chip" id="networkChip" title="Connection status">
+          <i class="ph ph-wifi-slash" id="networkIcon" aria-hidden="true"></i>
+          <span id="networkStatus">Status: Offline · No internet connection</span>
+        </div>
+
+        <div class="cta-row">
+          <button type="button" class="btn btn-primary" id="retryBtn">
+            <i class="ph ph-arrows-clockwise" aria-hidden="true"></i>
+            <span>Retry Connection</span>
+          </button>
+          <a class="btn btn-secondary" href="index.html">
+            <i class="ph ph-house" aria-hidden="true"></i>
+            <span>Back to Home</span>
+          </a>
+        </div>
+
+        <div class="quick-links" aria-label="Suggested pages">
+          <a class="quick-link" href="about.html">
+            <i class="ph ph-user" aria-hidden="true"></i>
+            <span>About</span>
+          </a>
+          <a class="quick-link" href="contact.html">
+            <i class="ph ph-chat-circle-text" aria-hidden="true"></i>
+            <span>Contact</span>
+          </a>
+          <a class="quick-link" href="mailto:shamvil507648@gmail.com">
+            <i class="ph ph-envelope-simple" aria-hidden="true"></i>
+            <span>Email</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>© 2027 Shamvil Rahman. All rights reserved.</span>
+      <a class="footer-top-link" href="#top">
+        <span>Back to top</span>
+        <i class="ph ph-arrow-up" aria-hidden="true"></i>
+      </a>
+    </div>
+    <div class="wordmark-wrap" aria-hidden="true">
+      <span class="wordmark">SHAM<span class="wordmark-secondary">VIL</span></span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var dot = document.getElementById('statusDot');
+      var badgeText = document.getElementById('badgeText');
+      var netStatus = document.getElementById('networkStatus');
+      var netIcon = document.getElementById('networkIcon');
+
+      function updateNetworkState() {
+        var online = typeof navigator !== 'undefined' && navigator.onLine !== false;
+        if (online) {
+          if (dot) dot.classList.remove('is-online');
+          if (badgeText) badgeText.textContent = 'Network Error · Server Unreachable';
+          if (netStatus) netStatus.textContent = 'Status: Online · Waiting on server';
+          if (netIcon) netIcon.className = 'ph ph-cloud-slash';
+        } else {
+          if (dot) dot.classList.remove('is-online');
+          if (badgeText) badgeText.textContent = 'Network Error · Connection Lost';
+          if (netStatus) netStatus.textContent = 'Status: Offline · No internet connection';
+          if (netIcon) netIcon.className = 'ph ph-wifi-slash';
+        }
+      }
+
+      updateNetworkState();
+      window.addEventListener('online', updateNetworkState);
+      window.addEventListener('offline', updateNetworkState);
+
+      var retryBtn = document.getElementById('retryBtn');
+      if (retryBtn) {
+        retryBtn.addEventListener('click', function () {
+          window.location.reload();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
