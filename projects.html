@@ -1,0 +1,2948 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fbfbfd">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description"
+    content="Selected websites and web applications built by Shamvil Rahman — from first design and line of code to production, deployment, and ongoing maintenance.">
+  <title>Projects | Shamvil Rahman</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&family=Noto+Sans+Arabic:wght@400;700&family=Noto+Sans+Bengali:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+Syloti+Nagri&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg-primary: #fbfbfd;
+      --bg-secondary: #f2f2f7;
+      --card-bg: #ffffff;
+      --text-primary: #1d1d1f;
+      --text-secondary: #6e6e73;
+      --accent-blue: #0071e3;
+      --accent-blue-hover: #9F1239;
+      --border-subtle: #d2d2d7;
+      --surface: rgba(255, 255, 255, .74);
+      --surface-strong: rgba(255, 255, 255, .9);
+      --glass-border: rgba(0, 0, 0, .08);
+      --glass-inset: rgba(255, 255, 255, .85);
+      --glass-shadow: rgba(0, 0, 0, .07);
+      --shadow: 0 24px 70px rgba(0, 0, 0, .09);
+      --nav-pill-bg: rgba(255, 255, 255, .76);
+      --nav-pill-border: rgba(0, 0, 0, .09);
+      --nav-pill-text: rgba(29, 29, 31, .78);
+      --nav-pill-hover-bg: rgba(0, 0, 0, .07);
+      --nav-pill-hover-text: #1d1d1f;
+      --frame-chrome: #f0f0f3;
+      --frame-bar: rgba(255, 255, 255, .85);
+      --frame-border: rgba(0, 0, 0, .1);
+      --bezel-bg: #111113;
+      --bezel-edge: rgba(255, 255, 255, .14);
+      --confidential-scrim: rgba(251, 251, 253, .52);
+      --ease: cubic-bezier(.22, 1, .36, 1);
+      --sheet: cubic-bezier(.32, .72, 0, 1);
+      --page: 1160px;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg-primary: #000;
+      --bg-secondary: #161617;
+      --card-bg: #161617;
+      --text-primary: #f5f5f7;
+      --text-secondary: #86868b;
+      --accent-blue: #2997ff;
+      --accent-blue-hover: #9F1239;
+      --border-subtle: #424245;
+      --surface: rgba(24, 24, 26, .58);
+      --surface-strong: rgba(25, 25, 27, .82);
+      --glass-border: rgba(255, 255, 255, .17);
+      --glass-inset: rgba(255, 255, 255, .25);
+      --glass-shadow: rgba(0, 0, 0, .12);
+      --shadow: 0 24px 70px rgba(0, 0, 0, .34);
+      --nav-pill-bg: rgba(15, 16, 18, .35);
+      --nav-pill-border: rgba(255, 255, 255, .17);
+      --nav-pill-text: rgba(255, 255, 255, .8);
+      --nav-pill-hover-bg: rgba(255, 255, 255, .14);
+      --nav-pill-hover-text: #fff;
+      --frame-chrome: #1c1c1e;
+      --frame-bar: rgba(255, 255, 255, .07);
+      --frame-border: rgba(255, 255, 255, .12);
+      --bezel-bg: #0c0c0e;
+      --bezel-edge: rgba(255, 255, 255, .18);
+      --confidential-scrim: rgba(0, 0, 0, .48);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    @view-transition {
+      navigation: auto;
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation-duration: .45s;
+      animation-timing-function: var(--ease);
+    }
+
+    ::view-transition-old(main-nav),
+    ::view-transition-new(main-nav) {
+      animation: none;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    html::-webkit-scrollbar {
+      display: none;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: background-color .45s var(--ease), color .45s var(--ease);
+    }
+
+    html[lang="bn"] body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, "Noto Sans Bengali", sans-serif;
+    }
+
+    html[lang="ja"] body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, "Noto Sans JP", sans-serif;
+    }
+
+    html[lang="hi"] body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, "Noto Sans Devanagari", sans-serif;
+    }
+
+    html[lang="ur"] body,
+    html[lang="ar"] body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, "Noto Sans Arabic", sans-serif;
+    }
+
+    html[lang="syl"] body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, "Noto Sans Syloti Nagri", sans-serif;
+    }
+
+    html[dir="rtl"] .lang-switcher {
+      direction: ltr;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none !important;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    ::selection {
+      background: var(--accent-blue);
+      color: #fff;
+    }
+
+    .wrap {
+      width: min(var(--page), calc(100% - 56px));
+      margin-inline: auto;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin: 0 0 12px;
+      display: block;
+    }
+
+    /* PILLS / BUTTONS */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border-radius: 999px;
+      padding: 13px 21px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform .25s var(--ease), background .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease);
+    }
+
+    .pill:active {
+      transform: scale(.97);
+    }
+
+    .pill.blue {
+      background: var(--accent-blue);
+      color: #fff;
+    }
+
+    .pill.blue:hover {
+      background: var(--accent-blue-hover);
+    }
+
+    .pill.outline {
+      background: transparent;
+      border-color: var(--border-subtle);
+      color: var(--text-primary);
+    }
+
+    .pill.outline:hover {
+      background: var(--nav-pill-hover-bg);
+      border-color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       TOP BAR, FIXED NAV PILL & LANGUAGE SWITCHER (copied from about.html)
+       ========================================================================== */
+    .top-bar {
+      position: fixed;
+      z-index: 50;
+      top: 24px;
+      left: 0;
+      right: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .brand {
+      pointer-events: auto;
+      font-weight: 700;
+      letter-spacing: -.045em;
+      font-size: 17px;
+      color: var(--text-primary);
+      transition: opacity .25s ease;
+    }
+
+    .nav-contact {
+      pointer-events: auto;
+      border: 1px solid var(--border-subtle);
+      background: var(--nav-pill-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      padding: 10px 17px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--text-primary);
+      transition: .25s;
+    }
+
+    .nav-contact:hover {
+      background: var(--text-primary);
+      color: var(--bg-primary);
+      border-color: var(--text-primary);
+    }
+
+    .top-bar .brand,
+    .top-bar .nav-contact {
+      pointer-events: auto;
+      transition: transform .38s var(--ease), opacity .25s ease, background .25s, color .25s, border-color .25s;
+    }
+
+    .top-bar.is-pulled .brand,
+    .top-bar.is-pulled .nav-contact {
+      transform: translateX(var(--pull-x, 0px));
+      opacity: 0;
+      pointer-events: none;
+      transition: transform .26s cubic-bezier(.7, 0, .84, 0), opacity .1s ease .16s;
+    }
+
+    .nav-links {
+      position: relative;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      padding: 6px;
+      border-radius: 999px;
+      background: var(--nav-pill-bg);
+      border: 1px solid var(--nav-pill-border);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+    }
+
+    .nav-links a {
+      position: relative;
+      z-index: 1;
+      font-size: 12px;
+      color: var(--nav-pill-text);
+      padding: 10px 14px;
+      border-radius: 999px;
+      transition: background .25s, color .25s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.is-active,
+    .nav-links a[aria-current="page"] {
+      background: var(--nav-pill-hover-bg);
+      color: var(--nav-pill-hover-text);
+    }
+
+    .nav-links.has-indicator a[aria-current="page"],
+    .nav-links.has-indicator a.is-active {
+      background: transparent;
+    }
+
+    .nav-indicator {
+      position: absolute;
+      top: 6px;
+      bottom: 6px;
+      left: 0;
+      border-radius: 999px;
+      background: var(--nav-pill-hover-bg);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      transition: transform .42s var(--ease), width .42s var(--ease), opacity .2s ease;
+      view-transition-name: nav-indicator;
+    }
+
+    .nav-links-fixed {
+      view-transition-name: main-nav;
+      position: fixed;
+      top: 24px;
+      left: 50%;
+      z-index: 10000;
+      transform: translate(-50%, 0);
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      white-space: nowrap;
+      transition: opacity .5s ease, transform .5s var(--ease), visibility .5s;
+    }
+
+    .nav-links-fixed.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translate(-50%, -12px);
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--nav-pill-text);
+      cursor: pointer;
+      font-size: 15px;
+      transition: background .25s, color .25s, transform .25s var(--ease);
+    }
+
+    .theme-toggle:hover {
+      background: var(--nav-pill-hover-bg);
+      color: var(--nav-pill-hover-text);
+    }
+
+    .theme-toggle:active {
+      transform: scale(.92);
+    }
+
+    /* TRANSLATE CONTROL & LANGUAGE LIST */
+    .lang-switcher {
+      position: fixed;
+      top: 24px;
+      left: max(28px, calc((100vw - var(--page)) / 2));
+      z-index: 10001;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-12px) scale(.94);
+      transition: opacity .45s var(--ease), transform .5s var(--ease), visibility .45s;
+    }
+
+    body.site-ready .lang-switcher.is-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    body.site-ready .lang-switcher.is-visible.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-12px) scale(.94);
+    }
+
+    .lang-trigger {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 46px;
+      height: 46px;
+      padding: 0;
+      border-radius: 999px;
+      background: var(--nav-pill-bg);
+      border: 1px solid var(--nav-pill-border);
+      backdrop-filter: blur(22px) saturate(170%);
+      -webkit-backdrop-filter: blur(22px) saturate(170%);
+      box-shadow: inset 0 1px 0 var(--glass-inset), 0 14px 36px var(--glass-shadow);
+      color: var(--nav-pill-text);
+      font-size: 18px;
+      cursor: pointer;
+      transition: background .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease), box-shadow .35s var(--ease), transform .25s var(--ease);
+    }
+
+    .lang-trigger:hover,
+    .lang-trigger:focus-visible,
+    .lang-switcher.is-open .lang-trigger {
+      color: var(--nav-pill-hover-text);
+      border-color: rgba(0, 113, 227, .38);
+      box-shadow: inset 0 1px 0 var(--glass-inset), 0 0 0 1px rgba(0, 113, 227, .22), 0 0 24px rgba(0, 113, 227, .34), 0 14px 36px var(--glass-shadow);
+      outline: none;
+    }
+
+    [data-theme="dark"] .lang-trigger:hover,
+    [data-theme="dark"] .lang-trigger:focus-visible,
+    [data-theme="dark"] .lang-switcher.is-open .lang-trigger {
+      border-color: rgba(41, 151, 255, .48);
+      box-shadow: inset 0 1px 0 var(--glass-inset), 0 0 0 1px rgba(41, 151, 255, .28), 0 0 28px rgba(41, 151, 255, .42), 0 14px 36px var(--glass-shadow);
+    }
+
+    .lang-trigger:active {
+      transform: scale(.93);
+    }
+
+    .lang-tooltip {
+      position: absolute;
+      top: 50%;
+      left: calc(100% + 10px);
+      transform: translateY(-50%) translateX(-4px);
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--surface-strong);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(20px) saturate(170%);
+      -webkit-backdrop-filter: blur(20px) saturate(170%);
+      box-shadow: inset 0 1px 0 var(--glass-inset), 0 10px 28px var(--glass-shadow);
+      color: var(--text-primary);
+      font-size: 11px;
+      font-weight: 550;
+      letter-spacing: -.01em;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity .25s var(--ease), transform .25s var(--ease);
+    }
+
+    .lang-trigger:hover .lang-tooltip,
+    .lang-trigger:focus-visible .lang-tooltip {
+      opacity: 1;
+      transform: translateY(-50%) translateX(0);
+    }
+
+    .lang-switcher.is-open .lang-tooltip {
+      opacity: 0;
+      transform: translateY(-50%) translateX(-4px);
+    }
+
+    .lang-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      min-width: 184px;
+      padding: 6px;
+      border-radius: 20px;
+      background: var(--surface-strong);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(26px) saturate(180%);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      box-shadow: inset 0 1px 0 var(--glass-inset), var(--shadow);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-8px) scale(.96);
+      transform-origin: top left;
+      transition: opacity .32s var(--ease), transform .36s var(--ease), visibility .32s;
+    }
+
+    .lang-switcher.is-open .lang-menu {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    .lang-list {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .lang-highlight {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 34px;
+      border-radius: 13px;
+      background: var(--accent-blue);
+      pointer-events: none;
+      z-index: 0;
+      transform: translateY(0);
+      transition: transform .38s var(--ease), height .38s var(--ease);
+    }
+
+    .lang-option {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      padding: 8px 13px;
+      border: 0;
+      border-radius: 13px;
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 520;
+      letter-spacing: -.015em;
+      text-align: left;
+      cursor: pointer;
+      transition: color .28s var(--ease), background .22s var(--ease);
+    }
+
+    .lang-option:not(.is-active):hover {
+      background: var(--nav-pill-hover-bg);
+    }
+
+    .lang-option.is-active {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .lang-option:focus-visible {
+      outline: 2px solid var(--accent-blue);
+      outline-offset: -2px;
+    }
+
+    /* MOBILE-ONLY ELEMENTS */
+    .mobile-hamburger-btn,
+    .mobile-nav-drawer,
+    .mobile-frame-switch {
+      display: none;
+    }
+
+    /* REVEAL ANIMATION */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .7s var(--ease), transform .75s var(--ease);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* PAGE INTRO (fonts & title styles from about.html) */
+    .projects-hero {
+      padding: 136px 0 56px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .projects-hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 40px;
+      align-items: end;
+    }
+
+    .projects-hero h1 {
+      font-family: inherit;
+      font-size: clamp(42px, 5.8vw, 74px);
+      letter-spacing: -.055em;
+      line-height: .96;
+      font-weight: 650;
+      text-transform: none;
+      margin: 0;
+    }
+
+    .projects-hero h1 span:last-of-type {
+      color: var(--text-secondary);
+    }
+
+    .projects-hero-copy p {
+      margin: 0 0 22px;
+      color: var(--text-secondary);
+      font-size: 16px;
+      line-height: 1.68;
+      max-width: 480px;
+    }
+
+    .project-jump-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .jump-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--bg-secondary);
+      border: 1px solid var(--glass-border);
+      color: var(--text-secondary);
+      transition: background .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease), transform .2s var(--ease);
+    }
+
+    .jump-pill:hover,
+    .jump-pill.is-active {
+      background: var(--text-primary);
+      color: var(--bg-primary);
+      border-color: var(--text-primary);
+    }
+
+    /* PROJECT SHOWCASE SECTION */
+    .project-showcase {
+      padding: 96px 0 88px;
+      border-bottom: 1px solid var(--border-subtle);
+      position: relative;
+    }
+
+    .project-eyebrow-mobile {
+      display: none;
+    }
+
+    .project-name {
+      font-family: inherit;
+      font-size: clamp(34px, 4.4vw, 54px);
+      line-height: 1;
+      letter-spacing: -.05em;
+      font-weight: 650;
+      text-transform: none;
+      margin: 0 0 12px;
+    }
+
+    .project-tagline {
+      font-size: clamp(18px, 2vw, 24px);
+      font-weight: 500;
+      letter-spacing: -.03em;
+      text-transform: none;
+      line-height: 1.38;
+      color: var(--text-secondary);
+      max-width: 820px;
+      margin: 0 0 34px;
+    }
+
+    /* 4-column hairline metadata grid */
+    .project-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 30px;
+    }
+
+    .meta-cell {
+      padding: 20px 22px 22px 0;
+      border-right: 1px solid var(--border-subtle);
+    }
+
+    .meta-cell:not(:first-child) {
+      padding-left: 22px;
+    }
+
+    .meta-cell:last-child {
+      border-right: 0;
+      padding-right: 0;
+    }
+
+    html[dir="rtl"] .meta-cell {
+      padding: 20px 0 22px 22px;
+      border-right: 0;
+      border-left: 1px solid var(--border-subtle);
+    }
+
+    html[dir="rtl"] .meta-cell:not(:first-child) {
+      padding-right: 22px;
+      padding-left: 22px;
+    }
+
+    html[dir="rtl"] .meta-cell:last-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    .meta-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .04em;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .meta-value {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .meta-value a {
+      color: var(--accent-blue);
+      transition: color .2s var(--ease);
+    }
+
+    .meta-value a:hover {
+      color: var(--accent-blue-hover);
+    }
+
+    .project-summary {
+      font-size: 16px;
+      line-height: 1.68;
+      color: var(--text-secondary);
+      max-width: 760px;
+      margin: 0 0 26px;
+    }
+
+    .project-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 46px;
+    }
+
+    /* INTERACTION CAPTURE STAGE */
+    .capture-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .capture-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .capture-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 270px;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .device-desktop {
+      display: flex;
+      flex-direction: column;
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--card-bg);
+      border: 1px solid var(--frame-border);
+      box-shadow: var(--shadow);
+    }
+
+    .browser-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 16px;
+      background: var(--frame-chrome);
+      border-bottom: 1px solid var(--frame-border);
+    }
+
+    .traffic-lights {
+      display: inline-flex;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .traffic-lights span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .traffic-lights .dot-r {
+      background: #ff5f57;
+    }
+
+    .traffic-lights .dot-y {
+      background: #febc2e;
+    }
+
+    .traffic-lights .dot-g {
+      background: #28c840;
+    }
+
+    .address-bar {
+      flex: 1;
+      max-width: 420px;
+      margin-inline: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 24px;
+      padding: 0 12px;
+      border-radius: 7px;
+      background: var(--frame-bar);
+      border: 1px solid var(--frame-border);
+      font-size: 11px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .address-bar i {
+      font-size: 11px;
+      opacity: .75;
+    }
+
+    .viewport-desktop {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: #0d0d0f;
+      overflow: hidden;
+    }
+
+    .device-mobile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 42px;
+      padding: 11px;
+      background: var(--bezel-bg);
+      border: 1px solid var(--bezel-edge);
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .mobile-screen {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 19.2;
+      max-height: 100%;
+      border-radius: 32px;
+      overflow: hidden;
+      background: #0d0d0f;
+    }
+
+    .viewport-desktop video,
+    .mobile-screen video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      position: relative;
+      z-index: 2;
+    }
+
+    .video-fallback {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 24px;
+      text-align: center;
+      background: radial-gradient(circle at 30% 25%, rgba(0, 113, 227, .22), transparent 55%),
+        radial-gradient(circle at 80% 80%, rgba(159, 18, 57, .2), transparent 55%),
+        linear-gradient(155deg, #131317 0%, #09090b 100%);
+      color: #f5f5f7;
+    }
+
+    .video-fallback-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, .1);
+      border: 1px solid rgba(255, 255, 255, .16);
+      font-size: 22px;
+      color: #fff;
+    }
+
+    .video-fallback strong {
+      font-size: 14px;
+      letter-spacing: -.01em;
+    }
+
+    .video-fallback span {
+      font-size: 11px;
+      color: rgba(255, 255, 255, .64);
+      line-height: 1.45;
+      max-width: 240px;
+    }
+
+    .video-fallback code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, .09);
+      color: #fff;
+    }
+
+    .is-video-error .video-fallback {
+      z-index: 3;
+    }
+
+    /* MINIMAL PAUSE-ONLY CONTROL BAR */
+    .playback-bar {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .pb-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease), transform .18s var(--ease);
+    }
+
+    .pb-btn:hover {
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+    }
+
+    .pb-btn:active {
+      transform: scale(.96);
+    }
+
+    .pb-btn i {
+      font-size: 14px;
+    }
+
+    /* NEXT PROJECT JUMP STRIP */
+    .next-project-card {
+      margin-top: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 20px 26px;
+      border-radius: 18px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--glass-border);
+      transition: border-color .25s var(--ease), transform .25s var(--ease);
+    }
+
+    .next-project-card:hover {
+      border-color: var(--accent-blue);
+      transform: translateY(-2px);
+    }
+
+    .next-project-meta {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .next-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .next-title {
+      font-size: 15px;
+      font-weight: 650;
+      letter-spacing: -.02em;
+      color: var(--text-primary);
+    }
+
+    .next-arrow {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--card-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      font-size: 16px;
+      transition: background .25s var(--ease), color .25s var(--ease), transform .25s var(--ease);
+    }
+
+    .next-project-card:hover .next-arrow {
+      background: var(--accent-blue);
+      color: #fff;
+      border-color: var(--accent-blue);
+      transform: translateX(3px);
+    }
+
+    /* CONFIDENTIAL BLURRED SECTION */
+    .confidential-section {
+      position: relative;
+      overflow: hidden;
+      padding: 96px 0;
+      border-bottom: 0;
+    }
+
+    .confidential-backdrop {
+      filter: blur(10px);
+      -webkit-filter: blur(10px);
+      opacity: .62;
+      pointer-events: none;
+      user-select: none;
+      transform: scale(1.02);
+    }
+
+    .confidential-skeleton-title {
+      font-size: clamp(34px, 4.4vw, 54px);
+      font-weight: 650;
+      letter-spacing: -.05em;
+      margin: 0 0 14px;
+    }
+
+    .confidential-skeleton-sub {
+      font-size: 20px;
+      color: var(--text-secondary);
+      margin: 0 0 32px;
+      max-width: 680px;
+    }
+
+    .confidential-skeleton-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 260px;
+      gap: 28px;
+    }
+
+    .skel-desktop {
+      aspect-ratio: 16 / 10;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--border-subtle) 50%, var(--bg-secondary) 100%);
+    }
+
+    .skel-mobile {
+      aspect-ratio: 9 / 19;
+      border-radius: 40px;
+      background: linear-gradient(160deg, var(--border-subtle) 0%, var(--bg-secondary) 60%, var(--border-subtle) 100%);
+    }
+
+    .confidential-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 36px 24px;
+      background: var(--confidential-scrim);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+
+    .confidential-lock {
+      font-size: clamp(32px, 4vw, 44px);
+      color: var(--text-primary);
+      margin-bottom: 14px;
+      line-height: 1;
+    }
+
+    .confidential-heading {
+      font-family: inherit;
+      font-size: clamp(40px, 6vw, 72px);
+      font-weight: 650;
+      letter-spacing: -.055em;
+      line-height: 1;
+      margin: 0 0 28px;
+      color: var(--text-primary);
+    }
+
+    .confidential-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* FOOTER (matching index.html / about.html) */
+    footer {
+      position: relative;
+      z-index: 0;
+      background: var(--bg-primary);
+      width: 100%;
+      padding: 48px 0 24px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 11px;
+      color: var(--text-secondary);
+      overflow: hidden;
+    }
+
+    .footer-connect {
+      width: 100%;
+      padding: 0 8vw 110px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 36px;
+      align-items: end;
+    }
+
+    .footer-connect-copy h2 {
+      font-size: clamp(30px, 3.6vw, 46px);
+      line-height: .96;
+      letter-spacing: -.055em;
+      margin: 0 0 14px;
+      color: var(--text-primary);
+    }
+
+    .footer-connect-copy p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    .footer-social-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(170px, 1fr));
+      gap: 8px 34px;
+    }
+
+    .footer-social-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 10px 0;
+      border: 0;
+      border-bottom: 1px solid var(--glass-border);
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+      transition: color .2s var(--ease), border-color .2s var(--ease);
+    }
+
+    .footer-social-item:hover {
+      color: var(--accent-blue);
+      border-bottom-color: var(--accent-blue);
+    }
+
+    .footer-social-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-social-left i {
+      font-size: 16px;
+    }
+
+    .footer-social-left svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .footer-github-wrap {
+      position: relative;
+    }
+
+    .footer-github-menu {
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 0;
+      min-width: 160px;
+      padding: 6px;
+      border-radius: 14px;
+      background: var(--surface-strong);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(22px) saturate(170%);
+      -webkit-backdrop-filter: blur(22px) saturate(170%);
+      box-shadow: inset 0 1px 0 var(--glass-inset), 0 18px 40px var(--glass-shadow);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(6px) scale(.96);
+      transition: opacity .22s var(--ease), transform .24s var(--ease), visibility .22s;
+      z-index: 20;
+    }
+
+    .footer-github-wrap.is-open .footer-github-menu {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    .footer-github-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      color: var(--text-primary);
+      transition: background .2s var(--ease), color .2s var(--ease);
+    }
+
+    .footer-github-option:hover {
+      background: var(--nav-pill-hover-bg);
+      color: var(--accent-blue);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 8vw 26px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--text-primary);
+      font-weight: 500;
+      transition: color .2s var(--ease);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-blue);
+    }
+
+    .footer-wordmark-wrap {
+      width: 100%;
+      overflow: hidden;
+      padding: 0 3vw;
+    }
+
+    .footer-wordmark {
+      display: block;
+      width: 100%;
+      text-align: left;
+      font-family: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 900;
+      font-variation-settings: "wdth" 110;
+      font-size: clamp(2.9rem, 17vw, 21rem);
+      line-height: .75;
+      letter-spacing: -.065em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      white-space: nowrap;
+      user-select: none;
+      transform: translateX(-0.035em);
+    }
+
+    .footer-wordmark span {
+      color: var(--text-secondary);
+    }
+
+    /* TABLET */
+    @media (max-width: 980px) {
+      .projects-hero-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .project-meta-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .meta-cell:nth-child(2) {
+        border-right: 0;
+        padding-right: 0;
+      }
+
+      .meta-cell:nth-child(3) {
+        padding-left: 0;
+        border-top: 1px solid var(--border-subtle);
+      }
+
+      .meta-cell:nth-child(4) {
+        border-top: 1px solid var(--border-subtle);
+      }
+
+      .capture-stage,
+      .confidential-skeleton-stage {
+        grid-template-columns: minmax(0, 1fr) 220px;
+        gap: 20px;
+      }
+    }
+
+    /* MOBILE (matching about.html navbar + index.html wine button rule) */
+    @media (max-width: 760px) {
+      .wrap {
+        width: min(100% - 36px, var(--page));
+      }
+
+      .top-bar {
+        top: 16px;
+      }
+
+      .brand,
+      .nav-contact {
+        display: none;
+      }
+
+      .pill.blue {
+        background: var(--accent-blue-hover);
+        color: #fff;
+      }
+
+      .nav-links-fixed,
+      .lang-switcher {
+        display: none !important;
+      }
+
+      .mobile-hamburger-btn {
+        position: fixed;
+        top: 16px;
+        right: 18px;
+        z-index: 10002;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border-radius: 999px;
+        background: var(--nav-pill-bg);
+        border: 1px solid var(--nav-pill-border);
+        backdrop-filter: blur(22px) saturate(170%);
+        -webkit-backdrop-filter: blur(22px) saturate(170%);
+        box-shadow: inset 0 1px 0 var(--glass-inset), 0 14px 36px var(--glass-shadow);
+        color: var(--nav-pill-text);
+        font-size: 20px;
+        cursor: pointer;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-12px) scale(.94);
+        transition: opacity .45s var(--ease), transform .5s var(--ease), visibility .45s, color .25s;
+      }
+
+      body.site-ready .mobile-hamburger-btn {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0) scale(1);
+      }
+
+      body.site-ready .mobile-hamburger-btn.is-hidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-12px) scale(.94);
+      }
+
+      .mobile-nav-drawer {
+        position: fixed;
+        inset: 0;
+        z-index: 10008;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 84px 28px 36px;
+        background: var(--surface-strong);
+        -webkit-backdrop-filter: blur(28px) saturate(180%);
+        backdrop-filter: blur(28px) saturate(180%);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity .28s var(--ease), visibility .28s;
+      }
+
+      .mobile-nav-drawer.is-open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+
+      .mobile-nav-close {
+        position: absolute;
+        top: 16px;
+        right: 18px;
+        width: 44px;
+        height: 44px;
+        border-radius: 999px;
+        border: 1px solid var(--glass-border);
+        background: var(--nav-pill-bg);
+        color: var(--text-primary);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        cursor: pointer;
+      }
+
+      .mobile-nav-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .mobile-nav-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 4px;
+        border-bottom: 1px solid var(--border-subtle);
+        font-size: 28px;
+        font-weight: 620;
+        letter-spacing: -.04em;
+        color: var(--text-primary);
+      }
+
+      .mobile-nav-link i {
+        font-size: 20px;
+        color: var(--text-secondary);
+      }
+
+      .mobile-nav-footer {
+        margin-top: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .mobile-nav-controls {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        position: relative;
+      }
+
+      .mobile-theme-btn,
+      .mobile-lang-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        height: 44px;
+        padding: 0 16px;
+        border-radius: 999px;
+        border: 1px solid var(--border-subtle);
+        background: transparent;
+        color: var(--text-primary);
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .mobile-lang-btn {
+        width: 44px;
+        padding: 0;
+        font-size: 18px;
+      }
+
+      .mobile-lang-menu {
+        position: absolute;
+        left: 0;
+        bottom: calc(100% + 12px);
+        width: 210px;
+        max-height: 260px;
+        overflow-y: auto;
+        padding: 6px;
+        border-radius: 20px;
+        background: var(--surface-strong);
+        -webkit-backdrop-filter: blur(26px) saturate(180%);
+        backdrop-filter: blur(26px) saturate(180%);
+        border: 1px solid var(--glass-border);
+        box-shadow: inset 0 1px 0 var(--glass-inset), var(--shadow);
+        display: none;
+        flex-direction: column;
+        gap: 2px;
+        z-index: 10012;
+      }
+
+      .mobile-lang-menu.is-open {
+        display: flex;
+      }
+
+      .mobile-lang-option {
+        width: 100%;
+        padding: 9px 13px;
+        border: 0;
+        border-radius: 13px;
+        background: transparent;
+        color: var(--text-primary);
+        font-size: 13.5px;
+        font-weight: 520;
+        text-align: left;
+        cursor: pointer;
+      }
+
+      .mobile-lang-option.is-active {
+        background: var(--accent-blue-hover);
+        color: #fff;
+        font-weight: 600;
+      }
+
+      .mobile-nav-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 13px 20px;
+        border-radius: 999px;
+        background: var(--accent-blue-hover);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .projects-hero {
+        padding: 96px 0 40px;
+      }
+
+      .projects-hero h1 {
+        font-size: clamp(34px, 9.5vw, 52px);
+      }
+
+      .project-showcase {
+        padding: 64px 0 58px;
+      }
+
+      .project-name {
+        font-size: clamp(28px, 8.5vw, 40px);
+      }
+
+      .project-eyebrow-mobile {
+        display: block;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--text-secondary);
+        margin-bottom: 10px;
+      }
+
+      .project-meta-grid {
+        grid-template-columns: 1fr;
+        border-top: 1px solid var(--border-subtle);
+        border-bottom: 0;
+        margin-bottom: 28px;
+      }
+
+      .meta-cell,
+      .meta-cell:not(:first-child),
+      .meta-cell:nth-child(3) {
+        display: grid;
+        grid-template-columns: 98px minmax(0, 1fr);
+        gap: 12px;
+        align-items: baseline;
+        padding: 14px 0 !important;
+        border-right: 0 !important;
+        border-left: 0 !important;
+        border-top: 0 !important;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .meta-label {
+        margin-bottom: 0;
+      }
+
+      .project-actions {
+        margin-bottom: 32px;
+      }
+
+      .project-actions .pill {
+        flex: 1 1 auto;
+        padding: 12px 16px;
+        font-size: 12px;
+      }
+
+      .mobile-frame-switch {
+        display: inline-flex;
+        padding: 3px;
+        border-radius: 999px;
+        background: var(--bg-secondary);
+        border: 1px solid var(--glass-border);
+      }
+
+      .frame-switch-btn {
+        border: 0;
+        background: transparent;
+        color: var(--text-secondary);
+        font-size: 11px;
+        font-weight: 600;
+        padding: 6px 12px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: background .2s var(--ease), color .2s var(--ease);
+      }
+
+      .frame-switch-btn.is-active {
+        background: var(--card-bg);
+        color: var(--text-primary);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+      }
+
+      .capture-stage {
+        grid-template-columns: 1fr;
+      }
+
+      .capture-stage[data-active-view="desktop"] .device-mobile {
+        display: none;
+      }
+
+      .capture-stage[data-active-view="mobile"] .device-desktop {
+        display: none;
+      }
+
+      .device-mobile {
+        max-width: 260px;
+        margin-inline: auto;
+        width: 100%;
+      }
+
+      .confidential-skeleton-stage {
+        grid-template-columns: 1fr;
+      }
+
+      .skel-mobile {
+        display: none;
+      }
+
+      .confidential-section {
+        padding: 72px 0;
+      }
+
+      .next-project-card {
+        padding: 16px 18px;
+      }
+
+      .footer-connect {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        padding: 0 20px 44px;
+      }
+
+      .footer-social-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px 18px;
+      }
+
+      .footer-inner {
+        padding: 0 20px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body class="site-ready" id="top">
+  <!-- TOP BAR (copied from about.html) -->
+  <div class="top-bar wrap">
+    <a class="brand" href="index.html#home">shamvil<span style="opacity:.45">.</span></a>
+    <a class="nav-contact" href="contact.html#contact"><span data-i18n="nav_contact">Talk to me</span> <i
+        class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+  </div>
+
+  <!-- FIXED NAV PILL (copied from about.html) -->
+  <nav class="nav-links nav-links-fixed" aria-label="Section navigation">
+    <a href="index.html" data-i18n="nav_home">Home</a>
+    <a href="about.html" data-i18n="nav_about">About</a>
+    <a href="projects.html" aria-current="page" data-i18n="nav_live_works">Live Works</a>
+    <a href="contact.html" data-i18n="nav_contact_link">Contact</a>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode"
+      title="Switch to dark mode">
+      <i class="ph ph-moon" aria-hidden="true"></i>
+    </button>
+  </nav>
+
+  <!-- MOBILE HAMBURGER BUTTON (copied from about.html) -->
+  <button type="button" class="mobile-hamburger-btn" id="mobileHamburgerBtn" aria-label="Open menu"
+    aria-expanded="false" aria-controls="mobileNavDrawer">
+    <i class="ph ph-list" aria-hidden="true"></i>
+  </button>
+
+  <!-- MOBILE NAVIGATION DRAWER (copied from about.html) -->
+  <div class="mobile-nav-drawer" id="mobileNavDrawer" aria-hidden="true" role="dialog" aria-modal="true"
+    aria-label="Mobile navigation">
+    <button type="button" class="mobile-nav-close" id="mobileNavClose" aria-label="Close menu">
+      <i class="ph ph-x" aria-hidden="true"></i>
+    </button>
+    <div class="mobile-nav-list">
+      <a class="mobile-nav-link" href="index.html">
+        <span data-i18n="nav_home">Home</span>
+        <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+      </a>
+      <a class="mobile-nav-link" href="about.html">
+        <span data-i18n="nav_about">About</span>
+        <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+      </a>
+      <a class="mobile-nav-link" href="#top" id="mobileLiveWorksLink" aria-current="page">
+        <span data-i18n="nav_live_works">Live Works</span>
+        <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+      </a>
+      <a class="mobile-nav-link" href="contact.html">
+        <span data-i18n="nav_contact_link">Contact</span>
+        <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+      </a>
+    </div>
+    <div class="mobile-nav-footer">
+      <div class="mobile-nav-controls">
+        <button type="button" class="mobile-theme-btn" id="mobileThemeToggle" aria-label="Toggle theme">
+          <i class="ph ph-moon" aria-hidden="true"></i>
+          <span data-i18n="theme_label">Theme</span>
+        </button>
+        <button type="button" class="mobile-lang-btn" id="mobileLangBtn" aria-label="Change Language"
+          aria-haspopup="listbox" aria-expanded="false" aria-controls="mobileLangMenu">
+          <i class="ph ph-translate" aria-hidden="true"></i>
+        </button>
+        <div class="mobile-lang-menu" id="mobileLangMenu" role="listbox" aria-label="Languages">
+          <button type="button" class="mobile-lang-option is-active" role="option" aria-selected="true"
+            data-lang="en-GB">English (UK)</button>
+          <button type="button" class="mobile-lang-option" role="option" aria-selected="false"
+            data-lang="es">Español</button>
+          <button type="button" class="mobile-lang-option" role="option" aria-selected="false"
+            data-lang="bn">Bangla</button>
+          <button type="button" class="mobile-lang-option" role="option" aria-selected="false"
+            data-lang="ja">Japanese</button>
+          <button type="button" class="mobile-lang-option" role="option" aria-selected="false"
+            data-lang="ru">Russian</button>
+          <button type="button" class="mobile-lang-option" role="option" aria-selected="false"
+            data-lang="hi">Hindi</button>
+          <button type="button" class="mobile-lang-option" role="option" aria-selected="false"
+            data-lang="ur">Urdu</button>
+          <button type="button" class="mobile-lang-option" role="option" aria-selected="false"
+            data-lang="ar">Arabic</button>
+          <button type="button" class="mobile-lang-option" role="option" aria-selected="false" data-lang="syl">Sylheti
+            Nagri</button>
+        </div>
+      </div>
+      <a class="mobile-nav-cta" href="contact.html#contact">
+        <span data-i18n="nav_contact">Talk to me</span>
+        <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+      </a>
+    </div>
+  </div>
+
+  <!-- FLOATING LANGUAGE SWITCHER (copied from about.html) -->
+  <div class="lang-switcher" id="langSwitcher">
+    <button type="button" class="lang-trigger" id="langTrigger" aria-label="Change Language" aria-haspopup="listbox"
+      aria-expanded="false" aria-controls="langList">
+      <i class="ph ph-translate" aria-hidden="true"></i>
+      <span class="lang-tooltip" role="tooltip" data-i18n="lang_tooltip">Change Language</span>
+    </button>
+    <div class="lang-menu" id="langMenu">
+      <div class="lang-list" id="langList" role="listbox" aria-label="Languages">
+        <span class="lang-highlight" id="langHighlight" aria-hidden="true"></span>
+        <button type="button" class="lang-option is-active" role="option" aria-selected="true" data-lang="en-GB">English
+          (UK)</button>
+        <button type="button" class="lang-option" role="option" aria-selected="false" data-lang="es">Español</button>
+        <button type="button" class="lang-option" role="option" aria-selected="false" data-lang="bn">Bangla</button>
+        <button type="button" class="lang-option" role="option" aria-selected="false" data-lang="ja">Japanese</button>
+        <button type="button" class="lang-option" role="option" aria-selected="false" data-lang="ru">Russian</button>
+        <button type="button" class="lang-option" role="option" aria-selected="false" data-lang="hi">Hindi</button>
+        <button type="button" class="lang-option" role="option" aria-selected="false" data-lang="ur">Urdu</button>
+        <button type="button" class="lang-option" role="option" aria-selected="false" data-lang="ar">Arabic</button>
+        <button type="button" class="lang-option" role="option" aria-selected="false" data-lang="syl">Sylheti
+          Nagri</button>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- PAGE INTRO -->
+    <header class="projects-hero">
+      <div class="wrap">
+        <div class="projects-hero-grid">
+          <div class="reveal is-visible">
+            <span class="eyebrow" data-i18n="page_eyebrow">Selected Builds</span>
+            <h1><span data-i18n="page_title_1">My</span> <span data-i18n="page_title_2">creations.</span></h1>
+          </div>
+          <div class="projects-hero-copy reveal is-visible">
+            <p data-i18n="page_desc">Every website here reflects a process I handle from the first design and line of
+              code to production, deployment, and ongoing maintenance. Every detail, every function, every fix, built
+              brick by brick.</p>
+            <nav class="project-jump-strip" aria-label="Jump to project">
+              <a class="jump-pill is-active" href="#dental-care-plus" data-jump="dental-care-plus">Dental Care Plus</a>
+              <a class="jump-pill" href="#oyb-international" data-jump="oyb-international">OYB International</a>
+              <a class="jump-pill" href="#reliable-service-assistance" data-jump="reliable-service-assistance">Reliable
+                Service Assistance</a>
+              <a class="jump-pill" href="#bachal" data-jump="bachal">Bachal</a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- DENTAL CARE PLUS -->
+    <section class="project-showcase" id="dental-care-plus" data-project-player>
+      <div class="wrap">
+        <span class="project-eyebrow-mobile" data-i18n="case_study">Case Study</span>
+        <h2 class="project-name reveal">Dental Care Plus</h2>
+        <p class="project-tagline reveal">Clinical Web Platform &amp; Patient Appointment Architecture</p>
+
+        <div class="project-meta-grid reveal">
+          <div class="meta-cell">
+            <span class="meta-label" data-i18n="meta_category">Category</span>
+            <div class="meta-value">Healthcare / Clinical Website · Sylhet</div>
+          </div>
+          <div class="meta-cell">
+            <span class="meta-label" data-i18n="meta_delivered">Delivered</span>
+            <div class="meta-value">Design, Frontend Development &amp; Production Deployment</div>
+          </div>
+          <div class="meta-cell">
+            <span class="meta-label" data-i18n="meta_modules">Key Modules</span>
+            <div class="meta-value">Treatment Matrix · Before/After Gallery · Online Booking · FAQ &amp; Map</div>
+          </div>
+          <div class="meta-cell">
+            <span class="meta-label" data-i18n="meta_status">Live Status</span>
+            <div class="meta-value"><a href="https://drmoniruzzaman.com" target="_blank"
+                rel="noopener noreferrer">drmoniruzzaman.com <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <p class="project-summary reveal">
+          A complete clinical website for Dental Care Plus in Chowhatta Point, Sylhet — organizing preventive,
+          restorative, cosmetic, and surgical treatment services alongside Dr. Md. Moniruzzaman Monir’s credentials,
+          diagnostic infrastructure, before-and-after visual gallery, patient FAQs, clinic hours, and direct appointment
+          requests.
+        </p>
+
+        <div class="project-actions reveal">
+          <a class="pill blue" href="https://drmoniruzzaman.com" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="cta_live">Live Experience</span>
+            <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+          </a>
+          <a class="pill outline" href="#oyb-international">
+            <span data-i18n="cta_next">Next Build</span>
+            <i class="ph ph-arrow-down" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="capture-label-row reveal">
+          <span class="capture-label" data-i18n="capture_label">Screen Recordings — Desktop &amp; Mobile</span>
+          <div class="mobile-frame-switch" role="tablist" aria-label="Preview device">
+            <button type="button" class="frame-switch-btn is-active" role="tab" aria-selected="true"
+              data-switch-view="desktop">Desktop</button>
+            <button type="button" class="frame-switch-btn" role="tab" aria-selected="false"
+              data-switch-view="mobile">Mobile</button>
+          </div>
+        </div>
+
+        <div class="capture-stage reveal" data-active-view="desktop">
+          <div class="device-desktop">
+            <div class="browser-bar">
+              <div class="traffic-lights" aria-hidden="true">
+                <span class="dot-r"></span>
+                <span class="dot-y"></span>
+                <span class="dot-g"></span>
+              </div>
+              <div class="address-bar">
+                <i class="ph ph-lock-simple" aria-hidden="true"></i>
+                <span>drmoniruzzaman.com</span>
+              </div>
+            </div>
+            <div class="viewport-desktop">
+              <video class="sync-video" data-role="desktop" autoplay playsinline muted loop preload="auto">
+                <source src="assets/videos/desktop-site-monir.mp4" type="video/mp4">
+              </video>
+              <div class="video-fallback">
+                <span class="video-fallback-icon"><i class="ph ph-monitor-play" aria-hidden="true"></i></span>
+                <strong>Dental Care Plus — Desktop Preview</strong>
+                <span>Local video preview bound to</span>
+                <code>desktop-site-monir.mp4</code>
+              </div>
+            </div>
+          </div>
+
+          <div class="device-mobile">
+            <div class="mobile-screen">
+              <div class="mobile-island" aria-hidden="true"></div>
+              <video class="sync-video" data-role="mobile" autoplay playsinline muted loop preload="auto">
+                <source src="assets/videos/mobile-site-monir.mp4" type="video/mp4">
+              </video>
+              <div class="video-fallback">
+                <span class="video-fallback-icon"><i class="ph ph-device-mobile" aria-hidden="true"></i></span>
+                <strong>Mobile View</strong>
+                <code>mobile-site-monir.mp4</code>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="playback-bar reveal">
+          <button type="button" class="pb-btn" data-action="toggle-pause" aria-label="Pause or resume preview">
+            <i class="ph ph-pause" aria-hidden="true"></i>
+            <span data-pause-label>Pause</span>
+          </button>
+        </div>
+
+        <a class="next-project-card reveal" href="#oyb-international">
+          <div class="next-project-meta">
+            <span class="next-label" data-i18n="next_project_label">Next project →</span>
+            <span class="next-title">OYB International</span>
+          </div>
+          <span class="next-arrow"><i class="ph ph-arrow-right" aria-hidden="true"></i></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- OYB INTERNATIONAL -->
+    <section class="project-showcase" id="oyb-international" data-project-player>
+      <div class="wrap">
+        <span class="project-eyebrow-mobile" data-i18n="case_study">Case Study</span>
+        <h2 class="project-name reveal">OYB International</h2>
+        <p class="project-tagline reveal">Official Organization Platform &amp; Athlete Profiles Hub</p>
+
+        <div class="project-meta-grid reveal">
+          <div class="meta-cell">
+            <span class="meta-label" data-i18n="meta_category">Category</span>
+            <div class="meta-value">Sports &amp; Athletics Organization</div>
+          </div>
+          <div class="meta-cell">
+            <span class="meta-label" data-i18n="meta_delivered">Delivered</span>
+            <div class="meta-value">Official Website Build, UI &amp; Ongoing Management</div>
+          </div>
+          <div class="meta-cell">
+            <span class="meta-label" data-i18n="meta_modules">Key Modules</span>
+            <div class="meta-value">Athlete Directory · Brand Identity · Multi-Page Architecture</div>
+          </div>
+          <div class="meta-cell">
+            <span class="meta-label" data-i18n="meta_status">Live Status</span>
+            <div class="meta-value"><a href="https://oyb.international" target="_blank"
+                rel="noopener noreferrer">oyb.international <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <p class="project-summary reveal">
+          The official website built for OYB International — designed, developed, and maintained from the ground up to
+          power the organization’s online presence, showcase its athlete roster, and keep pages fast and responsive
+          across desktop and mobile screens.
+        </p>
+
+        <div class="project-actions reveal">
+          <a class="pill blue" href="https://oyb.international" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="cta_live">Live Experience</span>
+            <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+          </a>
+          <a class="pill outline" href="https://oyb.international/athletes.html#shamvil-rahman" target="_blank"
+            rel="noopener noreferrer">
+            <span data-i18n="cta_athlete_page">Athlete Profile Page</span>
+            <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="capture-label-row reveal">
+          <span class="capture-label" data-i18n="capture_label">Screen Recordings — Desktop &amp; Mobile</span>
+          <div class="mobile-frame-switch" role="tablist" aria-label="Preview device">
+            <button type="button" class="frame-switch-btn is-active" role="tab" aria-selected="true"
+              data-switch-view="desktop">Desktop</button>
+            <button type="button" class="frame-switch-btn" role="tab" aria-selected="false"
+              data-switch-view="mobile">Mobile</button>
+          </div>
+        </div>
+
+        <div class="capture-stage reveal" data-active-view="desktop">
+          <div class="device-desktop">
+            <div class="browser-bar">
+              <div class="traffic-lights" aria-hidden="true">
+                <span class="dot-r"></span>
+                <span class="dot-y"></span>
+                <span class="dot-g"></span>
+              </div>
+              <div class="address-bar">
+                <i class="ph ph-lock-simple" aria-hidden="true"></i>
+                <span>oyb.international</span>
+              </div>
+            </div>
+            <div class="viewport-desktop">
+              <video class="sync-video" data-role="desktop" autoplay playsinline muted loop preload="auto">
+                <source src="assets/videos/desktop-site-oyb.mp4" type="video/mp4">
+              </video>
+              <div class="video-fallback">
+                <span class="video-fallback-icon"><i class="ph ph-monitor-play" aria-hidden="true"></i></span>
+                <strong>OYB International — Desktop Preview</strong>
+                <span>Local video preview bound to</span>
+                <code>desktop-site-oyb.mp4</code>
+              </div>
+            </div>
+          </div>
+
+          <div class="device-mobile">
+            <div class="mobile-screen">
+              <div class="mobile-island" aria-hidden="true"></div>
+              <video class="sync-video" data-role="mobile" autoplay playsinline muted loop preload="auto">
+                <source src="assets/videos/mobile-site-oyb.mp4" type="video/mp4">
+              </video>
+              <div class="video-fallback">
+                <span class="video-fallback-icon"><i class="ph ph-device-mobile" aria-hidden="true"></i></span>
+                <strong>Mobile View</strong>
+                <code>mobile-site-oyb.mp4</code>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="playback-bar reveal">
+          <button type="button" class="pb-btn" data-action="toggle-pause" aria-label="Pause or resume preview">
+            <i class="ph ph-pause" aria-hidden="true"></i>
+            <span data-pause-label>Pause</span>
+          </button>
+        </div>
+
+        <a class="next-project-card reveal" href="#reliable-service-assistance">
+          <div class="next-project-meta">
+            <span class="next-label" data-i18n="next_project_label">Next project →</span>
+            <span class="next-title">Reliable Service Assistance</span>
+          </div>
+          <span class="next-arrow"><i class="ph ph-arrow-right" aria-hidden="true"></i></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- RELIABLE SERVICE ASSISTANCE -->
+    <section class="project-showcase" id="reliable-service-assistance" data-project-player>
+      <div class="wrap">
+        <span class="project-eyebrow-mobile" data-i18n="case_study">Case Study</span>
+        <h2 class="project-name reveal">Reliable Service Assistance</h2>
+        <p class="project-tagline reveal">Service Platform &amp; Responsive Web Presence</p>
+
+        <div class="project-meta-grid reveal">
+          <div class="meta-cell">
+            <span class="meta-label" data-i18n="meta_category">Category</span>
+            <div class="meta-value">Service Website · Sylhet</div>
+          </div>
+          <div class="meta-cell">
+            <span class="meta-label" data-i18n="meta_delivered">Delivered</span>
+            <div class="meta-value">End-to-End Design, Development &amp; Netlify Deployment</div>
+          </div>
+          <div class="meta-cell">
+            <span class="meta-label" data-i18n="meta_modules">Key Modules</span>
+            <div class="meta-value">Responsive Layout · Clear Service Structure · Fast Static Hosting</div>
+          </div>
+          <div class="meta-cell">
+            <span class="meta-label" data-i18n="meta_status">Live Status</span>
+            <div class="meta-value"><a href="https://rsa-syl.netlify.app" target="_blank"
+                rel="noopener noreferrer">rsa-syl.netlify.app <i class="ph ph-arrow-up-right"
+                  aria-hidden="true"></i></a></div>
+          </div>
+        </div>
+
+        <p class="project-summary reveal">
+          A responsive web platform built for Reliable Service Assistance and deployed on Netlify. Handled from initial
+          layout and frontend implementation through production launch and ongoing maintenance for dependable viewing on
+          both desktop and mobile.
+        </p>
+
+        <div class="project-actions reveal">
+          <a class="pill blue" href="https://rsa-syl.netlify.app" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="cta_live">Live Experience</span>
+            <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+          </a>
+          <a class="pill outline" href="#bachal">
+            <span data-i18n="cta_next">Next Build</span>
+            <i class="ph ph-arrow-down" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="capture-label-row reveal">
+          <span class="capture-label" data-i18n="capture_label">Screen Recordings — Desktop &amp; Mobile</span>
+          <div class="mobile-frame-switch" role="tablist" aria-label="Preview device">
+            <button type="button" class="frame-switch-btn is-active" role="tab" aria-selected="true"
+              data-switch-view="desktop">Desktop</button>
+            <button type="button" class="frame-switch-btn" role="tab" aria-selected="false"
+              data-switch-view="mobile">Mobile</button>
+          </div>
+        </div>
+
+        <div class="capture-stage reveal" data-active-view="desktop">
+          <div class="device-desktop">
+            <div class="browser-bar">
+              <div class="traffic-lights" aria-hidden="true">
+                <span class="dot-r"></span>
+                <span class="dot-y"></span>
+                <span class="dot-g"></span>
+              </div>
+              <div class="address-bar">
+                <i class="ph ph-lock-simple" aria-hidden="true"></i>
+                <span>rsa-syl.netlify.app</span>
+              </div>
+            </div>
+            <div class="viewport-desktop">
+              <video class="sync-video" data-role="desktop" autoplay playsinline muted loop preload="auto">
+                <source src="assets/videos/desktop-site-rsa.mp4" type="video/mp4">
+              </video>
+              <div class="video-fallback">
+                <span class="video-fallback-icon"><i class="ph ph-monitor-play" aria-hidden="true"></i></span>
+                <strong>Reliable Service Assistance — Desktop</strong>
+                <span>Local video preview bound to</span>
+                <code>desktop-site-rsa.mp4</code>
+              </div>
+            </div>
+          </div>
+
+          <div class="device-mobile">
+            <div class="mobile-screen">
+              <div class="mobile-island" aria-hidden="true"></div>
+              <video class="sync-video" data-role="mobile" autoplay playsinline muted loop preload="auto">
+                <source src="assets/videos/mobile-site-rsa.mp4" type="video/mp4">
+              </video>
+              <div class="video-fallback">
+                <span class="video-fallback-icon"><i class="ph ph-device-mobile" aria-hidden="true"></i></span>
+                <strong>Mobile View</strong>
+                <code>mobile-site-rsa.mp4</code>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="playback-bar reveal">
+          <button type="button" class="pb-btn" data-action="toggle-pause" aria-label="Pause or resume preview">
+            <i class="ph ph-pause" aria-hidden="true"></i>
+            <span data-pause-label>Pause</span>
+          </button>
+        </div>
+
+        <a class="next-project-card reveal" href="#bachal">
+          <div class="next-project-meta">
+            <span class="next-label" data-i18n="next_project_label">Next project →</span>
+            <span class="next-title">Bachal</span>
+          </div>
+          <span class="next-arrow"><i class="ph ph-arrow-right" aria-hidden="true"></i></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- BACHAL (SHOPIFY — CODE & DESIGN REVIEWER) -->
+    <section class="project-showcase" id="bachal" data-project-player>
+      <div class="wrap">
+        <span class="project-eyebrow-mobile" data-i18n="case_study">Case Study</span>
+        <h2 class="project-name reveal">Bachal</h2>
+        <p class="project-tagline reveal">Shopify Storefront — Code &amp; Design Review</p>
+
+        <div class="project-meta-grid reveal">
+          <div class="meta-cell">
+            <span class="meta-label" data-i18n="meta_category">Category</span>
+            <div class="meta-value">E-Commerce / Shopify Storefront</div>
+          </div>
+          <div class="meta-cell">
+            <span class="meta-label" data-i18n="meta_role">Role</span>
+            <div class="meta-value">Code &amp; Design Reviewer</div>
+          </div>
+          <div class="meta-cell">
+            <span class="meta-label" data-i18n="meta_scope">Scope</span>
+            <div class="meta-value">UI/UX QA · Theme Code Review · Bug &amp; Layout Fixes</div>
+          </div>
+          <div class="meta-cell">
+            <span class="meta-label" data-i18n="meta_contribution">Contribution</span>
+            <div class="meta-value">Assisted Build &amp; Quality Refinement</div>
+          </div>
+        </div>
+
+        <p class="project-summary reveal">
+          Assisted in building the Bachal Shopify storefront as Code &amp; Design Reviewer. Rather than building the
+          entire store from scratch, my focus was auditing the frontend code and visual design, catching layout and
+          responsiveness issues, and implementing targeted code and UI fixes to sharpen the final storefront.
+        </p>
+
+        <div class="capture-label-row reveal">
+          <span class="capture-label" data-i18n="capture_label">Screen Recordings — Desktop &amp; Mobile</span>
+          <div class="mobile-frame-switch" role="tablist" aria-label="Preview device">
+            <button type="button" class="frame-switch-btn is-active" role="tab" aria-selected="true"
+              data-switch-view="desktop">Desktop</button>
+            <button type="button" class="frame-switch-btn" role="tab" aria-selected="false"
+              data-switch-view="mobile">Mobile</button>
+          </div>
+        </div>
+
+        <div class="capture-stage reveal" data-active-view="desktop">
+          <div class="device-desktop">
+            <div class="browser-bar">
+              <div class="traffic-lights" aria-hidden="true">
+                <span class="dot-r"></span>
+                <span class="dot-y"></span>
+                <span class="dot-g"></span>
+              </div>
+              <div class="address-bar">
+                <i class="ph ph-lock-simple" aria-hidden="true"></i>
+                <span>Bachal · Shopify Storefront</span>
+              </div>
+            </div>
+            <div class="viewport-desktop">
+              <video class="sync-video" data-role="desktop" autoplay playsinline muted loop preload="auto">
+                <source src="assets/videos/desktop-site-bachal.mp4" type="video/mp4">
+              </video>
+              <div class="video-fallback">
+                <span class="video-fallback-icon"><i class="ph ph-monitor-play" aria-hidden="true"></i></span>
+                <strong>Bachal — Desktop Preview</strong>
+                <span>Local video preview bound to</span>
+                <code>desktop-site-bachal.mp4</code>
+              </div>
+            </div>
+          </div>
+
+          <div class="device-mobile">
+            <div class="mobile-screen">
+              <div class="mobile-island" aria-hidden="true"></div>
+              <video class="sync-video" data-role="mobile" autoplay playsinline muted loop preload="auto">
+                <source src="assets/videos/mobile-site-bachal.mp4" type="video/mp4">
+              </video>
+              <div class="video-fallback">
+                <span class="video-fallback-icon"><i class="ph ph-device-mobile" aria-hidden="true"></i></span>
+                <strong>Mobile View</strong>
+                <code>mobile-site-bachal.mp4</code>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="playback-bar reveal">
+          <button type="button" class="pb-btn" data-action="toggle-pause" aria-label="Pause or resume preview">
+            <i class="ph ph-pause" aria-hidden="true"></i>
+            <span data-pause-label>Pause</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONFIDENTIAL BLURRED SECTION -->
+    <section class="confidential-section" id="confidential" aria-label="Confidential project">
+      <div class="wrap confidential-backdrop" aria-hidden="true">
+        <div class="confidential-skeleton-title">Private Client Build</div>
+        <p class="confidential-skeleton-sub">Protected architecture, private deployment pipeline, and NDA-covered design
+          and development work.</p>
+        <div class="confidential-skeleton-stage">
+          <div class="skel-desktop"></div>
+          <div class="skel-mobile"></div>
+        </div>
+      </div>
+
+      <div class="confidential-overlay">
+        <i class="ph ph-lock confidential-lock" aria-hidden="true"></i>
+        <h2 class="confidential-heading" data-i18n="confidential_title">Confidential</h2>
+        <div class="confidential-actions">
+          <a class="pill blue" href="mailto:shamvil.work@gmail.com?subject=Project%20access%20request">
+            <span data-i18n="cta_request_access">Request Access</span>
+            <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+          </a>
+          <a class="pill outline" href="contact.html">
+            <span data-i18n="nav_contact_link">Contact</span>
+            <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer aria-label="Footer">
+    <div class="footer-connect">
+      <div class="footer-connect-copy">
+        <h2 data-i18n="footer_title">Find me online.</h2>
+        <p data-i18n="footer_sub">Check out my social media accounts and connect with me</p>
+      </div>
+      <div class="footer-social-list">
+        <a class="footer-social-item" href="https://www.instagram.com/shamvil_rahman" target="_blank"
+          rel="noopener noreferrer">
+          <span class="footer-social-left">
+            <i class="ph ph-instagram-logo" aria-hidden="true"></i>
+            <span>Instagram</span>
+          </span>
+          <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+        </a>
+        <a class="footer-social-item" href="https://www.facebook.com/shamvil.rahman" target="_blank"
+          rel="noopener noreferrer">
+          <span class="footer-social-left">
+            <i class="ph ph-facebook-logo" aria-hidden="true"></i>
+            <span>Facebook</span>
+          </span>
+          <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+        </a>
+        <a class="footer-social-item" href="https://www.youtube.com/@shamvilrahman" target="_blank"
+          rel="noopener noreferrer">
+          <span class="footer-social-left">
+            <i class="ph ph-youtube-logo" aria-hidden="true"></i>
+            <span>YouTube</span>
+          </span>
+          <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+        </a>
+        <a class="footer-social-item" href="https://www.linkedin.com/in/shamvil-rahman/" target="_blank"
+          rel="noopener noreferrer">
+          <span class="footer-social-left">
+            <i class="ph ph-linkedin-logo" aria-hidden="true"></i>
+            <span>LinkedIn</span>
+          </span>
+          <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+        </a>
+        <a class="footer-social-item" href="https://www.strava.com/athletes/90963931" target="_blank"
+          rel="noopener noreferrer">
+          <span class="footer-social-left">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M15.387 17.944l-2.089-4.116h-3.065L15.387 24l5.15-10.172h-3.066m-7.008-5.599l2.836 5.598h4.172L10.463 0l-7 13.828h4.169" />
+            </svg>
+            <span>Strava</span>
+          </span>
+          <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+        </a>
+        <a class="footer-social-item" href="https://wa.me/8801570215589" target="_blank" rel="noopener noreferrer">
+          <span class="footer-social-left">
+            <i class="ph ph-whatsapp-logo" aria-hidden="true"></i>
+            <span>WhatsApp Business</span>
+          </span>
+          <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+        </a>
+        <div class="footer-github-wrap" id="footerGithubWrap">
+          <button type="button" class="footer-social-item" id="footerGithubTrigger" aria-expanded="false"
+            aria-controls="footerGithubMenu">
+            <span class="footer-social-left">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+              </svg>
+              <span>GitHub</span>
+            </span>
+            <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+          </button>
+          <div class="footer-github-menu" id="footerGithubMenu" role="menu" aria-hidden="true">
+            <a class="footer-github-option" href="https://github.com/Shamvil01010010" target="_blank"
+              rel="noopener noreferrer" role="menuitem">
+              <span>Personal</span>
+              <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+            </a>
+            <a class="footer-github-option" href="https://github.com/shamvilrahman" target="_blank"
+              rel="noopener noreferrer" role="menuitem">
+              <span>Work</span>
+              <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+        <a class="footer-social-item" href="mailto:shamvil.work@gmail.com">
+          <span class="footer-social-left">
+            <i class="ph ph-envelope-simple" aria-hidden="true"></i>
+            <span>Email</span>
+          </span>
+          <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+    <div class="footer-inner">
+      <span>© 2027 Shamvil Rahman. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="#top" data-i18n="back_top_arrow">Back to top ↑</a>
+      </div>
+    </div>
+    <div class="footer-wordmark-wrap">
+      <a class="footer-wordmark" href="#top" aria-label="Back to top — Shamvil">Sham<span>vil</span></a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function getStored(key, fallback) {
+        try { return localStorage.getItem(key) || fallback; }
+        catch (_) { return fallback; }
+      }
+      function setStored(key, val) {
+        try { localStorage.setItem(key, val); }
+        catch (_) { }
+      }
+
+      /* --- THEME TOGGLE --- */
+      const themeToggle = document.getElementById('themeToggle');
+      const mobileThemeToggle = document.getElementById('mobileThemeToggle');
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+      function applyTheme(theme) {
+        const isDark = theme === 'dark';
+        root.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        if (themeMeta) themeMeta.setAttribute('content', isDark ? '#000000' : '#fbfbfd');
+        const iconClass = isDark ? 'ph ph-sun' : 'ph ph-moon';
+        const label = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+        [themeToggle, mobileThemeToggle].forEach(btn => {
+          if (!btn) return;
+          const icon = btn.querySelector('i');
+          if (icon) icon.className = iconClass;
+          btn.setAttribute('aria-label', label);
+          btn.setAttribute('title', label);
+        });
+      }
+
+      applyTheme(getStored('theme', 'light'));
+
+      function toggleTheme() {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        setStored('theme', next);
+      }
+      if (themeToggle) themeToggle.addEventListener('click', toggleTheme);
+      if (mobileThemeToggle) mobileThemeToggle.addEventListener('click', toggleTheme);
+
+      /* --- SLIDING NAV INDICATOR (copied from about.html) --- */
+      let refreshNavIndicator = () => { };
+      (function () {
+        const nav = document.querySelector('.nav-links-fixed');
+        if (!nav) return;
+        const active = nav.querySelector('a[aria-current="page"], a.is-active');
+        const indicator = document.createElement('span');
+        indicator.className = 'nav-indicator';
+        indicator.setAttribute('aria-hidden', 'true');
+        nav.prepend(indicator);
+        nav.classList.add('has-indicator');
+
+        const placeIndicator = (left, width, animate = true) => {
+          if (!animate) indicator.style.transition = 'none';
+          indicator.style.width = `${width}px`;
+          indicator.style.transform = `translateX(${left}px)`;
+          indicator.style.opacity = '1';
+          if (!animate) {
+            void indicator.offsetWidth;
+            indicator.style.transition = '';
+          }
+        };
+
+        refreshNavIndicator = () => {
+          if (active) placeIndicator(active.offsetLeft, active.offsetWidth, false);
+        };
+
+        if (active) {
+          let prev = null;
+          try {
+            const raw = sessionStorage.getItem('nav_prev_pill');
+            if (raw) {
+              prev = JSON.parse(raw);
+              sessionStorage.removeItem('nav_prev_pill');
+            }
+          } catch (_) { }
+
+          const targetLeft = active.offsetLeft;
+          const targetWidth = active.offsetWidth;
+          if (!reduced && prev && typeof prev.left === 'number' && typeof prev.width === 'number') {
+            placeIndicator(prev.left, prev.width, false);
+            requestAnimationFrame(() => placeIndicator(targetLeft, targetWidth, true));
+          } else {
+            placeIndicator(targetLeft, targetWidth, false);
+          }
+
+          window.addEventListener('resize', refreshNavIndicator, { passive: true });
+          if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(refreshNavIndicator).catch(() => { });
+          }
+        }
+
+        nav.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', () => {
+            const source = active || link;
+            try {
+              sessionStorage.setItem('nav_prev_pill', JSON.stringify({
+                left: source.offsetLeft,
+                width: source.offsetWidth
+              }));
+            } catch (_) { }
+          });
+        });
+      })();
+
+      /* --- LANGUAGE SWITCHER WITH SLIDING HIGHLIGHT (copied from about.html) --- */
+      const TRANSLATIONS = {
+        'en-GB': {
+          nav_contact: 'Talk to me', nav_home: 'Home', nav_about: 'About',
+          nav_live_works: 'Live Works', nav_contact_link: 'Contact', theme_label: 'Theme',
+          lang_tooltip: 'Change Language', page_eyebrow: 'Selected Builds',
+          page_title_1: 'My', page_title_2: 'creations.',
+          page_desc: 'Every website here reflects a process I handle from the first design and line of code to production, deployment, and ongoing maintenance. Every detail, every function, every fix, built brick by brick.',
+          case_study: 'Case Study', meta_category: 'Category', meta_delivered: 'Delivered',
+          meta_modules: 'Key Modules', meta_status: 'Live Status', meta_role: 'Role',
+          meta_scope: 'Scope', meta_contribution: 'Contribution',
+          cta_live: 'Live Experience', cta_next: 'Next Build', cta_athlete_page: 'Athlete Profile Page',
+          capture_label: 'Screen Recordings — Desktop & Mobile',
+          next_project_label: 'Next project →', back_top_arrow: 'Back to top ↑',
+          confidential_title: 'Confidential', cta_request_access: 'Request Access',
+          footer_title: 'Find me online.', footer_sub: 'Check out my social media accounts and connect with me'
+        },
+        es: {
+          nav_contact: 'Hablemos', nav_home: 'Inicio', nav_about: 'Sobre mí',
+          nav_live_works: 'Proyectos', nav_contact_link: 'Contacto', theme_label: 'Tema',
+          lang_tooltip: 'Cambiar idioma', page_eyebrow: 'Proyectos seleccionados',
+          page_title_1: 'Mis', page_title_2: 'creaciones.',
+          page_desc: 'Cada sitio web aquí refleja un proceso que gestiono desde el primer diseño y línea de código hasta producción, despliegue y mantenimiento continuo.',
+          case_study: 'Caso de estudio', meta_category: 'Categoría', meta_delivered: 'Entregado',
+          meta_modules: 'Módulos', meta_status: 'Estado en vivo', meta_role: 'Rol',
+          meta_scope: 'Alcance', meta_contribution: 'Contribución',
+          cta_live: 'Ver sitio en vivo', cta_next: 'Siguiente', cta_athlete_page: 'Perfil de atleta',
+          capture_label: 'Grabaciones de pantalla — Escritorio y móvil',
+          next_project_label: 'Siguiente proyecto →', back_top_arrow: 'Volver arriba ↑',
+          confidential_title: 'Confidencial', cta_request_access: 'Solicitar acceso',
+          footer_title: 'Encuéntrame en línea.', footer_sub: 'Explora mis redes sociales y conéctate conmigo'
+        },
+        bn: {
+          nav_contact: 'কথা বলুন', nav_home: 'হোম', nav_about: 'আমার সম্পর্কে',
+          nav_live_works: 'লাইভ কাজ', nav_contact_link: 'যোগাযোগ', theme_label: 'থিম',
+          lang_tooltip: 'ভাষা পরিবর্তন করুন', page_eyebrow: 'নির্বাচিত কাজ',
+          page_title_1: 'আমার', page_title_2: 'সৃষ্টি।',
+          page_desc: 'এখানে প্রতিটি ওয়েবসাইট প্রথম ডিজাইন ও কোড লেখা থেকে শুরু করে প্রোডাকশন, ডিপ্লয়মেন্ট ও রক্ষণাবেক্ষণ পর্যন্ত আমার পুরো কাজের প্রক্রিয়া তুলে ধরে।',
+          case_study: 'কেস স্টাডি', meta_category: 'বিভাগ', meta_delivered: 'সম্পন্ন কাজ',
+          meta_modules: 'মূল ফিচার', meta_status: 'লাইভ অবস্থা', meta_role: 'ভূমিকা',
+          meta_scope: 'কাজের পরিধি', meta_contribution: 'অবদান',
+          cta_live: 'লাইভ ওয়েবসাইট দেখুন', cta_next: 'পরবর্তী কাজ', cta_athlete_page: 'অ্যাথলেট প্রোফাইল',
+          capture_label: 'স্ক্রিন রেকর্ডিং — ডেস্কটপ ও মোবাইল',
+          next_project_label: 'পরবর্তী প্রজেক্ট →', back_top_arrow: 'উপরে যান ↑',
+          confidential_title: 'গোপনীয়', cta_request_access: 'অ্যাক্সেস চাইুন',
+          footer_title: 'অনলাইনে আমাকে খুঁজুন।', footer_sub: 'আমার সোশ্যাল মিডিয়া অ্যাকাউন্টগুলো দেখুন এবং যুক্ত থাকুন'
+        },
+        ja: {
+          nav_contact: 'お問い合わせ', nav_home: 'ホーム', nav_about: '自己紹介',
+          nav_live_works: '制作実績', nav_contact_link: '連絡先', theme_label: 'テーマ',
+          lang_tooltip: '言語を変更', page_eyebrow: '制作実績',
+          page_title_1: '制作', page_title_2: '作品。',
+          page_desc: 'ここにあるすべてのウェブサイトは、最初のデザインとコードから本番公開、保守運用まで一貫して手掛けたものです。',
+          case_study: 'ケーススタディ', meta_category: 'カテゴリー', meta_delivered: '担当範囲',
+          meta_modules: '主な機能', meta_status: '公開状況', meta_role: '役割',
+          meta_scope: '範囲', meta_contribution: '貢献内容',
+          cta_live: 'サイトを見る', cta_next: '次の制作物', cta_athlete_page: '選手プロフィール',
+          capture_label: '画面収録 — デスクトップ & モバイル',
+          next_project_label: '次のプロジェクト →', back_top_arrow: 'トップへ戻る ↑',
+          confidential_title: '非公開案件', cta_request_access: 'アクセスをリクエスト',
+          footer_title: 'オンラインで繋がる。', footer_sub: '各種SNSアカウントはこちらからご覧いただけます'
+        },
+        ru: {
+          nav_contact: 'Связаться', nav_home: 'Главная', nav_about: 'Обо мне',
+          nav_live_works: 'Проекты', nav_contact_link: 'Контакты', theme_label: 'Тема',
+          lang_tooltip: 'Сменить язык', page_eyebrow: 'Избранные работы',
+          page_title_1: 'Мои', page_title_2: 'работы.',
+          page_desc: 'Каждый сайт здесь отражает полный цикл моей работы: от первого макета и строки кода до запуска и поддержки.',
+          case_study: 'Кейс', meta_category: 'Категория', meta_delivered: 'Реализация',
+          meta_modules: 'Модули', meta_status: 'Статус', meta_role: 'Роль',
+          meta_scope: 'Объём', meta_contribution: 'Вклад',
+          cta_live: 'Открыть сайт', cta_next: 'Следующий проект', cta_athlete_page: 'Профиль атлета',
+          capture_label: 'Запись экрана — десктоп и мобильный',
+          next_project_label: 'Следующий проект →', back_top_arrow: 'Наверх ↑',
+          confidential_title: 'Конфиденциально', cta_request_access: 'Запросить доступ',
+          footer_title: 'Я в сети.', footer_sub: 'Мои социальные сети и контакты'
+        },
+        hi: {
+          nav_contact: 'बात करें', nav_home: 'होम', nav_about: 'मेरे बारे में',
+          nav_live_works: 'लाइव कार्य', nav_contact_link: 'संपर्क', theme_label: 'थीम',
+          lang_tooltip: 'भाषा बदलें', page_eyebrow: 'चुनिंदा कार्य',
+          page_title_1: 'मेरी', page_title_2: 'रचनाएँ।',
+          page_desc: 'यहाँ हर वेबसाइट पहले डिज़ाइन और कोड से लेकर लाइव डिप्लॉयमेंट और रखरखाव तक की पूरी प्रक्रिया को दर्शाती है।',
+          case_study: 'केस स्टडी', meta_category: 'श्रेणी', meta_delivered: 'कार्य',
+          meta_modules: 'मुख्य फीचर्स', meta_status: 'लाइव स्थिति', meta_role: 'भूमिका',
+          meta_scope: 'दायरा', meta_contribution: 'योगदान',
+          cta_live: 'लाइव वेबसाइट देखें', cta_next: 'अगला प्रोजेक्ट', cta_athlete_page: 'एथलीट प्रोफ़ाइल',
+          capture_label: 'स्क्रीन रिकॉर्डिंग — डेस्कटॉप और मोबाइल',
+          next_project_label: 'अगला प्रोजेक्ट →', back_top_arrow: 'ऊपर जाएं ↑',
+          confidential_title: 'गोपनीय', cta_request_access: 'एक्सेस का अनुरोध करें',
+          footer_title: 'ऑनलाइन जुड़ें।', footer_sub: 'मेरे सोशल मीडिया अकाउंट देखें और जुड़ें'
+        },
+        ur: {
+          nav_contact: 'بات کریں', nav_home: 'ہوم', nav_about: 'میرے بارے میں',
+          nav_live_works: 'لائیو کام', nav_contact_link: 'رابطہ', theme_label: 'تھیم',
+          lang_tooltip: 'زبان تبدیل کریں', page_eyebrow: 'منتخب کام',
+          page_title_1: 'میری', page_title_2: 'تخلیقات۔',
+          page_desc: 'یہاں موجود ہر ویب سائٹ پہلے ڈیزائن اور کوڈ سے لے کر ڈپلائمنٹ اور دیکھ بھال تک کے پورے عمل کی عکاسی کرتی ہے۔',
+          case_study: 'کیس اسٹڈی', meta_category: 'زمرہ', meta_delivered: 'کام',
+          meta_modules: 'فیچرز', meta_status: 'لائیو اسٹیٹس', meta_role: 'کردار',
+          meta_scope: 'دائرہ کار', meta_contribution: 'حصہ داری',
+          cta_live: 'لائیو ویب سائٹ', cta_next: 'اگلا پراجیکٹ', cta_athlete_page: 'ایتھلیٹ پروفائل',
+          capture_label: 'اسکرین ریکارڈنگ — ڈیسک ٹاپ اور موبائل',
+          next_project_label: 'اگلا پراجیکٹ →', back_top_arrow: 'اوپر جائیں ↑',
+          confidential_title: 'خفیہ', cta_request_access: 'رسائی کی درخواست کریں',
+          footer_title: 'آن لائن رابطہ کریں۔', footer_sub: 'میرے سوشل میڈیا اکاؤنٹس دیکھیں'
+        },
+        ar: {
+          nav_contact: 'تحدث معي', nav_home: 'الرئيسية', nav_about: 'نبذة عني',
+          nav_live_works: 'الأعمال', nav_contact_link: 'تواصل', theme_label: 'المظهر',
+          lang_tooltip: 'تغيير اللغة', page_eyebrow: 'أعمال مختارة',
+          page_title_1: 'إبداعات', page_title_2: 'مختارة.',
+          page_desc: 'يعكس كل موقع هنا عملية متكاملة أتولاها من أول تصميم وسطر برمجي حتى النشر والصيانة المستمرة.',
+          case_study: 'دراسة حالة', meta_category: 'الفئة', meta_delivered: 'التنفيذ',
+          meta_modules: 'المكونات', meta_status: 'الحالة', meta_role: 'الدور',
+          meta_scope: 'النطاق', meta_contribution: 'المساهمة',
+          cta_live: 'زيارة الموقع', cta_next: 'المشروع التالي', cta_athlete_page: 'ملف الرياضي',
+          capture_label: 'تسجيلات الشاشة — سطح المكتب والجوال',
+          next_project_label: 'المشروع التالي →', back_top_arrow: 'العودة للأعلى ↑',
+          confidential_title: 'سري', cta_request_access: 'طلب الوصول',
+          footer_title: 'تجدني عبر الإنترنت.', footer_sub: 'تصفح حساباتي على مواقع التواصل وتواصل معي'
+        },
+        syl: {
+          nav_contact: 'ꠝꠣꠔꠂꠘ', nav_home: 'ꠢꠥꠝ', nav_about: 'ꠀꠝꠣꠞ ꠛꠤꠡꠄ',
+          nav_live_works: 'ꠟꠣꠁꠜ ꠇꠣꠝ', nav_contact_link: 'ꠎꠥꠉꠣꠎꠥꠉ', theme_label: 'ꠕꠤꠝ',
+          lang_tooltip: 'ꠝꠣꠔ ꠛꠖꠟꠣꠁꠘ', page_eyebrow: 'ꠀꠝꠣꠞ ꠇꠣꠝ',
+          page_title_1: 'ꠀꠝꠣꠞ', page_title_2: 'ꠡ꠆ꠞꠤꠡ꠆ꠐꠤ।',
+          page_desc: 'Every website here reflects a process I handle from the first design and line of code to production, deployment, and ongoing maintenance.',
+          case_study: 'Case Study', meta_category: 'Category', meta_delivered: 'Delivered',
+          meta_modules: 'Key Modules', meta_status: 'Live Status', meta_role: 'Role',
+          meta_scope: 'Scope', meta_contribution: 'Contribution',
+          cta_live: 'Live Experience', cta_next: 'Next Build', cta_athlete_page: 'Athlete Profile Page',
+          capture_label: 'Screen Recordings — Desktop & Mobile',
+          next_project_label: 'Next project →', back_top_arrow: 'Back to top ↑',
+          confidential_title: 'Confidential', cta_request_access: 'Request Access',
+          footer_title: 'Find me online.', footer_sub: 'Check out my social media accounts and connect with me'
+        }
+      };
+
+      const langSwitcher = document.getElementById('langSwitcher');
+      const langTrigger = document.getElementById('langTrigger');
+      const langList = document.getElementById('langList');
+      const langHighlight = document.getElementById('langHighlight');
+      const langOptions = langList ? Array.from(langList.querySelectorAll('.lang-option')) : [];
+      const mobileLangBtn = document.getElementById('mobileLangBtn');
+      const mobileLangMenu = document.getElementById('mobileLangMenu');
+
+      const moveLangHighlight = (targetBtn, animate = true) => {
+        if (!langHighlight || !targetBtn) return;
+        if (!animate) langHighlight.style.transition = 'none';
+        langHighlight.style.height = `${targetBtn.offsetHeight}px`;
+        langHighlight.style.transform = `translateY(${targetBtn.offsetTop}px)`;
+        if (!animate) {
+          void langHighlight.offsetHeight;
+          langHighlight.style.transition = '';
+        }
+      };
+
+      const setLangMenuOpen = (open) => {
+        if (!langSwitcher || !langTrigger) return;
+        langSwitcher.classList.toggle('is-open', open);
+        langTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open) {
+          const activeOption = langList && (langList.querySelector('.lang-option.is-active') || langOptions[0]);
+          requestAnimationFrame(() => moveLangHighlight(activeOption, false));
+        }
+      };
+
+      function applyLanguage(lang) {
+        const dict = TRANSLATIONS[lang] || TRANSLATIONS['en-GB'];
+        root.setAttribute('lang', lang === 'en-GB' ? 'en' : lang);
+        root.dataset.i18nLang = lang;
+        root.setAttribute('dir', (lang === 'ar' || lang === 'ur') ? 'rtl' : 'ltr');
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) el.textContent = dict[key];
+        });
+        document.querySelectorAll('.lang-option, .mobile-lang-option').forEach(btn => {
+          const active = btn.getAttribute('data-lang') === lang;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', String(active));
+        });
+        setStored('preferredLang', lang);
+        requestAnimationFrame(() => {
+          refreshNavIndicator();
+          refreshTopBarPull();
+        });
+      }
+
+      /* --- TOP BAR PULL & HIDE ON FOOTER (copied from about.html) --- */
+      const navFixed = document.querySelector('.nav-links-fixed');
+      const setFooterHidden = (hidden) => {
+        if (navFixed) navFixed.classList.toggle('is-hidden', hidden);
+        const mobHam = document.getElementById('mobileHamburgerBtn');
+        if (mobHam) mobHam.classList.toggle('is-hidden', hidden);
+        if (langSwitcher) {
+          langSwitcher.classList.toggle('is-hidden', hidden);
+          if (hidden) setLangMenuOpen(false);
+        }
+      };
+
+      const footer = document.querySelector('footer');
+      if (navFixed && footer && 'IntersectionObserver' in window) {
+        let footerInView = false;
+        let lastScrollY = Math.max(0, window.scrollY);
+        const footerObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            footerInView = entry.isIntersecting;
+            setFooterHidden(footerInView);
+          });
+        }, { threshold: 0 });
+        footerObserver.observe(footer);
+
+        window.addEventListener('scroll', () => {
+          const currentScrollY = Math.max(0, window.scrollY);
+          if (footerInView) {
+            setFooterHidden(currentScrollY >= lastScrollY);
+          } else {
+            setFooterHidden(false);
+          }
+          lastScrollY = currentScrollY;
+        }, { passive: true });
+      }
+
+      const topBar = document.querySelector('.top-bar');
+      const brandEl = topBar && topBar.querySelector('.brand');
+      const ctaEl = topBar && topBar.querySelector('.nav-contact');
+      const firstSection = document.querySelector('main > header, main > section');
+      let refreshTopBarPull = () => { };
+      if (topBar && brandEl && ctaEl) {
+        let isPulled = false;
+        let lastTopScrollY = Math.max(0, window.scrollY);
+
+        const setPullOffsets = () => {
+          const centerX = window.innerWidth / 2;
+          const brandRect = brandEl.getBoundingClientRect();
+          const ctaRect = ctaEl.getBoundingClientRect();
+          if (brandRect.width === 0 && ctaRect.width === 0) return;
+          brandEl.style.setProperty('--pull-x', `${centerX - (brandRect.left + brandRect.width / 2)}px`);
+          ctaEl.style.setProperty('--pull-x', `${centerX - (ctaRect.left + ctaRect.width / 2)}px`);
+        };
+
+        const updateTopBarPull = () => {
+          const currentScrollY = Math.max(0, window.scrollY);
+          const heroHeight = firstSection ? firstSection.offsetHeight : window.innerHeight;
+          const heroRect = firstSection ? firstSection.getBoundingClientRect() : null;
+          const scrollingUp = currentScrollY < lastTopScrollY;
+          const pastThreshold = currentScrollY >= heroHeight * 0.4;
+          const topOnScreen = heroRect ? (heroRect.bottom > 70 && heroRect.top < window.innerHeight) : (currentScrollY < window.innerHeight);
+
+          if (!isPulled && pastThreshold && !scrollingUp) {
+            setPullOffsets();
+            topBar.classList.add('is-pulled');
+            if (langSwitcher) langSwitcher.classList.add('is-visible');
+            isPulled = true;
+          } else if (isPulled && (!pastThreshold || (scrollingUp && topOnScreen))) {
+            topBar.classList.remove('is-pulled');
+            if (langSwitcher) {
+              langSwitcher.classList.remove('is-visible');
+              setLangMenuOpen(false);
+            }
+            isPulled = false;
+          }
+          lastTopScrollY = currentScrollY;
+        };
+
+        refreshTopBarPull = () => {
+          if (!isPulled) setPullOffsets();
+        };
+
+        updateTopBarPull();
+        window.addEventListener('scroll', updateTopBarPull, { passive: true });
+        window.addEventListener('resize', refreshTopBarPull, { passive: true });
+      }
+
+      /* Apply saved language now that nav helpers exist */
+      applyLanguage(getStored('preferredLang', 'en-GB'));
+      if (langList) {
+        const initActive = langList.querySelector('.lang-option.is-active') || langOptions[0];
+        moveLangHighlight(initActive, false);
+      }
+
+      if (langTrigger && langSwitcher) {
+        langTrigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setLangMenuOpen(!langSwitcher.classList.contains('is-open'));
+        });
+      }
+
+      langOptions.forEach(btn => {
+        btn.addEventListener('click', () => {
+          moveLangHighlight(btn, true);
+          applyLanguage(btn.getAttribute('data-lang'));
+        });
+      });
+
+      if (mobileLangBtn && mobileLangMenu) {
+        mobileLangBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const open = mobileLangMenu.classList.toggle('is-open');
+          mobileLangBtn.setAttribute('aria-expanded', String(open));
+        });
+      }
+
+      document.querySelectorAll('.mobile-lang-option').forEach(btn => {
+        btn.addEventListener('click', () => {
+          applyLanguage(btn.getAttribute('data-lang'));
+          if (mobileLangMenu) mobileLangMenu.classList.remove('is-open');
+          if (mobileLangBtn) mobileLangBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      /* --- MOBILE DRAWER --- */
+      const hamburgerBtn = document.getElementById('mobileHamburgerBtn');
+      const mobileDrawer = document.getElementById('mobileNavDrawer');
+      const mobileClose = document.getElementById('mobileNavClose');
+      const mobileLiveWorksLink = document.getElementById('mobileLiveWorksLink');
+
+      function setDrawerOpen(open) {
+        if (!mobileDrawer || !hamburgerBtn) return;
+        mobileDrawer.classList.toggle('is-open', open);
+        mobileDrawer.setAttribute('aria-hidden', String(!open));
+        hamburgerBtn.setAttribute('aria-expanded', String(open));
+        document.body.style.overflow = open ? 'hidden' : '';
+      }
+
+      if (hamburgerBtn) hamburgerBtn.addEventListener('click', () => setDrawerOpen(true));
+      if (mobileClose) mobileClose.addEventListener('click', () => setDrawerOpen(false));
+      if (mobileLiveWorksLink) mobileLiveWorksLink.addEventListener('click', () => setDrawerOpen(false));
+
+      /* --- FOOTER GITHUB DROPDOWN --- */
+      const ghWrap = document.getElementById('footerGithubWrap');
+      const ghTrigger = document.getElementById('footerGithubTrigger');
+      const ghMenu = document.getElementById('footerGithubMenu');
+      if (ghTrigger && ghWrap && ghMenu) {
+        ghTrigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const open = ghWrap.classList.toggle('is-open');
+          ghTrigger.setAttribute('aria-expanded', String(open));
+          ghMenu.setAttribute('aria-hidden', String(!open));
+        });
+      }
+
+      /* Close popovers on outside click / Escape */
+      document.addEventListener('click', (e) => {
+        if (langSwitcher && !langSwitcher.contains(e.target)) setLangMenuOpen(false);
+        if (mobileLangMenu && mobileLangBtn && !mobileLangMenu.contains(e.target) && e.target !== mobileLangBtn) {
+          mobileLangMenu.classList.remove('is-open');
+          mobileLangBtn.setAttribute('aria-expanded', 'false');
+        }
+        if (ghWrap && !ghWrap.contains(e.target)) {
+          ghWrap.classList.remove('is-open');
+          if (ghTrigger) ghTrigger.setAttribute('aria-expanded', 'false');
+          if (ghMenu) ghMenu.setAttribute('aria-hidden', 'true');
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          setDrawerOpen(false);
+          setLangMenuOpen(false);
+          if (ghWrap) ghWrap.classList.remove('is-open');
+        }
+      });
+
+      /* --- AUTOPLAY LOOPING DUAL VIDEO PREVIEWS (PAUSE BUTTON ONLY) --- */
+      document.querySelectorAll('[data-project-player]').forEach(section => {
+        const stage = section.querySelector('.capture-stage');
+        const videos = Array.from(section.querySelectorAll('video.sync-video'));
+        const pauseBtn = section.querySelector('[data-action="toggle-pause"]');
+        const pauseLabel = section.querySelector('[data-pause-label]');
+        const switchBtns = section.querySelectorAll('[data-switch-view]');
+        let isPaused = false;
+
+        videos.forEach(video => {
+          video.muted = true;
+          video.loop = true;
+          const box = video.closest('.viewport-desktop, .mobile-screen');
+          const source = video.querySelector('source');
+          const markError = () => { if (box) box.classList.add('is-video-error'); };
+          const markReady = () => { if (box) box.classList.remove('is-video-error'); };
+          video.addEventListener('error', markError);
+          if (source) source.addEventListener('error', markError);
+          video.addEventListener('loadeddata', markReady);
+          if (video.readyState === 0 && video.networkState === 3) markError();
+          const playAttempt = video.play();
+          if (playAttempt && typeof playAttempt.catch === 'function') playAttempt.catch(() => { });
+        });
+
+        function updatePauseUI() {
+          if (!pauseBtn) return;
+          const icon = pauseBtn.querySelector('i');
+          if (icon) icon.className = isPaused ? 'ph ph-play' : 'ph ph-pause';
+          if (pauseLabel) pauseLabel.textContent = isPaused ? 'Resume' : 'Pause';
+          pauseBtn.setAttribute('aria-pressed', String(isPaused));
+        }
+
+        if (pauseBtn) {
+          pauseBtn.addEventListener('click', () => {
+            isPaused = !isPaused;
+            videos.forEach(v => {
+              if (isPaused) {
+                v.pause();
+              } else {
+                const p = v.play();
+                if (p && typeof p.catch === 'function') p.catch(() => { });
+              }
+            });
+            updatePauseUI();
+          });
+        }
+
+        switchBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            const view = btn.getAttribute('data-switch-view');
+            if (stage) stage.setAttribute('data-active-view', view);
+            switchBtns.forEach(b => {
+              const active = b === btn;
+              b.classList.toggle('is-active', active);
+              b.setAttribute('aria-selected', String(active));
+            });
+          });
+        });
+      });
+
+      /* --- REVEAL ON SCROLL + ACTIVE JUMP PILL --- */
+      const revealEls = document.querySelectorAll('.reveal');
+      const jumpPills = document.querySelectorAll('.jump-pill');
+      const projectSections = document.querySelectorAll('.project-showcase');
+
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealEls.forEach(el => {
+          if (!el.classList.contains('is-visible')) revealObserver.observe(el);
+        });
+
+        const navObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              jumpPills.forEach(p => {
+                p.classList.toggle('is-active', p.getAttribute('data-jump') === id);
+              });
+            }
+          });
+        }, { rootMargin: '-35% 0px -50% 0px' });
+        projectSections.forEach(sec => navObserver.observe(sec));
+      } else {
+        revealEls.forEach(el => el.classList.add('is-visible'));
+      }
+    })();
+  </script>
+</body>
+
+</html>
