@@ -1235,8 +1235,10 @@
 
     .footer-wordmark-wrap {
       width: 100%;
-      overflow: hidden;
-      padding: 0 3vw;
+      padding: 0 1.5vw;
+      display: flex;
+      justify-content: flex-start;
+      align-items: flex-end;
     }
 
     .footer-wordmark {
@@ -1247,8 +1249,8 @@
       font-weight: 900;
       font-variation-settings: "wdth" 110;
       font-size: clamp(2.9rem, 17vw, 21rem);
-      line-height: .75;
-      letter-spacing: -.065em;
+      line-height: 0.75;
+      letter-spacing: -0.065em;
       text-transform: uppercase;
       color: var(--text-primary);
       white-space: nowrap;
