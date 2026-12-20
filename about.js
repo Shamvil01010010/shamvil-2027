@@ -1563,3 +1563,11 @@ if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("/sw.js").catch(() => {});
   });
 }
+
+document.querySelectorAll('footer a[href="#top"], footer a[href="#home"]').forEach((el) => {
+  el.addEventListener('click', (e) => {
+    e.preventDefault();
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  });
+});

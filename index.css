@@ -750,16 +750,11 @@
 
     .role {
       display: grid;
-      grid-template-columns: 150px 1fr 180px;
+      grid-template-columns: 1fr 180px;
       gap: 28px;
       padding: 34px 0;
       border-bottom: 1px solid var(--border-subtle);
       align-items: start
-    }
-
-    .role-num {
-      font: 12px ui-monospace, monospace;
-      color: var(--text-secondary)
     }
 
     .role h3 {
@@ -1710,7 +1705,7 @@
       }
 
       .role {
-        grid-template-columns: 40px 1fr;
+        grid-template-columns: 1fr;
         gap: 14px
       }
 
@@ -2856,3 +2851,5 @@
 img[src*="cadet.jpg"] {
   object-position: center top !important;
 }
+
+footer .footer-links a { position: relative; z-index: 2; }

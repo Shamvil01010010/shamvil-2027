@@ -1795,3 +1795,9 @@
 img[src*="cadet.jpg"] {
   object-position: center top !important;
 }
+
+footer .footer-links a { position: relative; z-index: 2; }
+
+/* Fix footer links alignment on about page */
+.footer-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row; gap: 12px 28px; align-items: start; }
+@media (max-width: 640px) { .footer-links { grid-template-columns: 1fr; } }

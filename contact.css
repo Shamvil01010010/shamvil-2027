@@ -1299,7 +1299,5 @@ img[src*="portrait-2.jpg"] {
   max-width: 100%;
   box-sizing: border-box;
 }
-.footer-wordmark {
-  font-size: clamp(2.5rem, 15.5vw, 18rem) !important;
-  max-width: 100%;
-}
+
+footer .footer-links a { position: relative; z-index: 2; }
