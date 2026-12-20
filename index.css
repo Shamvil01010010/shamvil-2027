@@ -2835,7 +2835,29 @@
       }
     }
 
+
+/* Experience mobile layout fix */
+
+@media (max-width: 760px) {
+  .role {
+    grid-template-columns: 1fr;
+  }
+
+  .role-aside {
+    grid-column: 1;
+    justify-self: start;
+    max-width: 100%;
+  }
+
+  .role p {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+
 /* === Visual Repair Overrides === */
+
 #themePromptBackdrop {
   z-index: 9999;
 }
@@ -2854,3 +2876,4 @@ img[src*="cadet.jpg"] {
 }
 
 footer .footer-links a { position: relative; z-index: 2; }
+
