@@ -1652,8 +1652,8 @@
       }
     }
 
-/* === Visual Repair Overrides === */
+/* === Visual Repair Overrides ===
 .footer-wordmark {
   font-size: clamp(2.5rem, 15.5vw, 18rem) !important;
   max-width: 100%;
-}
+} */
