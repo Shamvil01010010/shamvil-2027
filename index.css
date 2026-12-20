@@ -782,12 +782,13 @@
     }
 
     .role p {
-      font-size: 14px;
-      line-height: 1.7;
-      color: var(--text-secondary);
-      max-width: 680px;
-      margin: 17px 0 0
-    }
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  max-width: none;
+  width: 100%;
+  margin: 17px 0 0;
+}
 
     .role-logo {
       width: 90px;
